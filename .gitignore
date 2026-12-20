@@ -71,3 +71,20 @@ entity_extraction/**/*.jsonl
 
 # Private AWS deployment evidence
 reports/phase10_aws_deployment_report.md
+
+# Legacy QA project data and artifacts
+/data/
+/docs/
+/phase6/
+/phase7/
+/phase8/
+/phase9/
+/phase10/
+/reports/
+
+# Legacy root-level QA scripts and temporary files
+/*.py
+/phase3_final_summary.txt
+/requirements.txt.pre_gradio_backup
+/PROJECT_PROGRESS.md
+/README_ENTITY_EXTRACTION_DRAFT.md
