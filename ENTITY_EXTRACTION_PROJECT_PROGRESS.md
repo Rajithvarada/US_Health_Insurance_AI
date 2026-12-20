@@ -1,4 +1,4 @@
-﻿# US Health Insurance Entity Extraction – Project Progress
+# US Health Insurance Entity Extraction – Project Progress
 
 ## Project Overview
 
@@ -95,8 +95,7 @@ https://github.com/Rajithvarada/US_Health_Insurance_AI
 
 Current branch: main
 
-Latest pushed commit:
-a733665 – Add root README for entity extraction project
+Latest published progress report: ENTITY_EXTRACTION_PROJECT_PROGRESS.md
 
 ## Dataset Summary
 
