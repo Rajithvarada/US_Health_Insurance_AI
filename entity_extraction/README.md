@@ -108,26 +108,29 @@ The Python virtual environment is maintained in the project root as `.venv`.
 
 ```text
 US_Health_Insurance_AI/
-â”‚
-â”œâ”€â”€ entity_extraction/
-â”‚   â”œâ”€â”€ README.md
-â”‚   â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ inference_qwen_qlora.py
-â”‚   â”‚   â””â”€â”€ app_gradio.py
-â”‚   â”œâ”€â”€ models/
-â”‚   â”œâ”€â”€ outputs/
-â”‚   â”‚   â”œâ”€â”€ qwen_qlora_day7_final/
-â”‚   â”‚   â”œâ”€â”€ day9_evaluation/
-â”‚   â”‚   â”œâ”€â”€ day10_error_analysis/
-â”‚   â”‚   â”œâ”€â”€ day11_model_comparison/
-â”‚   â”‚   â”œâ”€â”€ day12_inference/
-â”‚   â”‚   â””â”€â”€ day13_application/
-â”‚   â””â”€â”€ sagemaker/
-â”‚
-â””â”€â”€ reports/
-    â””â”€â”€ phase10_aws_deployment_report.md
+|
++-- entity_extraction/
+|   +-- README.md
+|   +-- configs/
+|   +-- docs/
+|   +-- src/
+|   |   +-- inference_qwen_qlora.py
+|   |   +-- app_gradio.py
+|   +-- models/
+|   +-- outputs/
+|   |   +-- qwen_qlora_day7_final/
+|   |   +-- day9_evaluation/
+|   |   +-- day10_error_analysis/
+|   |   +-- day11_model_comparison/
+|   |   +-- day12_inference/
+|   |   +-- day13_application/
+|   +-- sagemaker/
+|
++-- requirements.txt
++-- README.md
 ```
+
+Note: Model weights, datasets, generated outputs, and private artifacts are excluded from the public repository.
 
 ## 7. Evaluation Results
 
@@ -180,15 +183,41 @@ Main application:
 
 `src/app_gradio.py`
 
-The Gradio interface provides:
+### Launch Instructions
+
+From the project root, activate the Python virtual environment and install the project dependencies:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+Note: Install a PyTorch version compatible with your system's hardware and CUDA configuration separately before running the application.
+
+
+Ensure the base model and trained QLoRA adapter are available at:
+
+- `entity_extraction/models/Qwen2.5-1.5B-Instruct`
+- `entity_extraction/outputs/qwen_qlora_day7_final`
+
+Start the application:
+
+```powershell
+python .\entity_extraction\src\app_gradio.py
+```
+
+Open the local interface:
+
+`http://127.0.0.1:7860`
+
+### Interface Features
 
 - Filing text input.
 - Sample input loading.
-- Entity extraction button.
+- Entity extraction.
 - Extraction status.
 - Individual entity outputs.
 - Structured JSON output.
-- Response time.
+- Model response time.
 - Downloadable extraction result.
 
 ### Application Configuration
@@ -197,7 +226,22 @@ The Gradio interface provides:
 - Port: `7860`
 - Public sharing: Disabled (`share=False`).
 
-The local Gradio application was tested with successful extraction requests.
+### Verification
+
+The local Gradio application was launched and tested successfully with a synthetic filing.
+
+Verified results:
+
+- System prompt loaded successfully.
+- Fine-tuned Qwen model and adapter loaded successfully.
+- Browser interface rendered successfully.
+- Extraction request completed successfully.
+- All 13 entity fields returned.
+- JSON response reported `success: true`, with no error.
+- Response time: approximately 35.93 seconds.
+- JSON download link was generated.
+
+The test confirmed successful local inference through the Gradio interface. Performance may vary depending on hardware and input length.
 
 ## 10. AWS SageMaker Deployment
 
@@ -254,9 +298,9 @@ Important documents include:
 - Architecture document.
 - Day 16 final documentation report.
 
-AWS deployment details are maintained in:
+The final documentation report is:
 
-`reports/phase10_aws_deployment_report.md`
+`entity_extraction/docs/day_16_final_documentation_report.md`
 
 ## 13. Project Status
 
@@ -282,18 +326,16 @@ The US Health Insurance Entity Extraction project demonstrates a complete workfl
 The model and application have been tested, and the documentation records the verified results and remaining limitations.
 
 **Project status:** Core development and deployment testing completed. Further model improvement and production-readiness validation remain future work.
+
 ## 14. Dataset and Model Availability
 
-The repository contains source code, configuration files, and documentation. The following
-artifacts are not included in the public repository:
+The repository contains source code, configuration files, and documentation. The following artifacts are not included in the public repository:
 
 - Raw, standardized, training, validation, and test dataset files (JSONL).
 - Base Qwen model weights.
 - Fine-tuned QLoRA adapter weights and training checkpoints.
 - Generated evaluation outputs and private project artifacts.
 
-These files are excluded to avoid publishing large model files and private dataset
-artifacts. Training, evaluation, and local inference scripts require the corresponding
-files to be made available separately and their paths configured locally.
+These files are excluded to avoid publishing large model files and private dataset artifacts. Training, evaluation, and local inference scripts require the corresponding files to be made available separately and their paths configured locally.
 
 The repository does not contain the original private dataset or trained model weights.

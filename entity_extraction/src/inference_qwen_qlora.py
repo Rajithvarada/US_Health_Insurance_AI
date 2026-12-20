@@ -23,9 +23,8 @@ ENTITY_ROOT = ROOT / "entity_extraction"
 
 MODEL_PATH = ENTITY_ROOT / "models" / "Qwen2.5-1.5B-Instruct"
 ADAPTER_PATH = ENTITY_ROOT / "outputs" / "qwen_qlora_day7_final"
-TRAIN_FILE = (
-    ENTITY_ROOT / "data" / "processed"
-    / "entity_dataset_qwen_sft_train.jsonl"
+PROMPT_FILE = (
+    ENTITY_ROOT / "configs" / "entity_extraction_system_prompt.txt"
 )
 
 LOG_DIR = ENTITY_ROOT / "outputs" / "day12_inference"
@@ -88,38 +87,21 @@ def validate_input(source_text):
 # ============================================================
 
 def load_system_prompt():
-    if not TRAIN_FILE.exists():
+    if not PROMPT_FILE.is_file():
         raise FileNotFoundError(
-            f"Training file not found: {TRAIN_FILE}"
+            f"System prompt file not found: {PROMPT_FILE}"
         )
 
-    with TRAIN_FILE.open("r", encoding="utf-8-sig") as file:
-        for line_number, line in enumerate(file, start=1):
-            if not line.strip():
-                continue
+    system_prompt = PROMPT_FILE.read_text(
+        encoding="utf-8-sig"
+    ).strip()
 
-            try:
-                record = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise ValueError(
-                    f"Invalid JSON in training file line "
-                    f"{line_number}: {exc}"
-                ) from exc
+    if not system_prompt:
+        raise ValueError(
+            f"System prompt file is empty: {PROMPT_FILE}"
+        )
 
-            training_text = record.get("text", "")
-
-            match = re.search(
-                r"<\|im_start\|>system\n(.*?)<\|im_end\|>",
-                training_text,
-                flags=re.DOTALL,
-            )
-
-            if match:
-                return match.group(1)
-
-    raise ValueError(
-        "Could not extract system prompt from training file."
-    )
+    return system_prompt
 
 
 # ============================================================
