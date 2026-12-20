@@ -68,3 +68,6 @@ entity_extraction/**/*backup*
 entity_extraction/**/*.pre_*
 entity_extraction/**/__pycache__/
 entity_extraction/**/*.jsonl
+
+# Private AWS deployment evidence
+reports/phase10_aws_deployment_report.md
