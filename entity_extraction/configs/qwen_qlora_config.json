@@ -1,0 +1,33 @@
+
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "train_file": "entity_extraction/data/processed/entity_dataset_qwen_sft.jsonl",
+  "output_dir": "entity_extraction/outputs/qwen_qlora",
+  "final_adapter_dir": "entity_extraction/outputs/qwen_qlora_final",
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "max_length": 1024,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 0.0001,
+  "num_train_epochs": 2,
+  "warmup_ratio": 0.05,
+  "weight_decay": 0.01,
+  "logging_steps": 10,
+  "save_strategy": "epoch",
+  "save_total_limit": 2,
+  "gradient_checkpointing": true,
+  "fp16": true,
+  "optim": "adamw_torch",
+  "seed": 42
+}
