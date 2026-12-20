@@ -1,0 +1,26 @@
+﻿{
+  "schema_version": "1.0",
+  "task": "insurance_entity_extraction",
+  "entities": {
+    "jurisdiction": "State or jurisdiction mentioned in the text.",
+    "product": "Name of the insurance product.",
+    "product_type": "Product category, such as Personal or Commercial.",
+    "company_name": "Name of the insurance company.",
+    "filing_id": "SERFF tracking number or filing identifier.",
+    "filing_type": "Type of filing, such as Rate or Form.",
+    "filing_status": "Status of the filing, such as Pending or Approved.",
+    "toi": "Official Type of Insurance classification.",
+    "sub_toi": "Official Sub-Type of Insurance classification.",
+    "submission_date": "Date the filing was submitted.",
+    "requested_effective_date": "Date the filing requests to become effective.",
+    "disposition_date": "Date of the filing decision or disposition.",
+    "state_tracking_number": "Tracking number assigned by the state."
+  },
+  "output_rules": [
+    "Always include all 13 entity keys.",
+    "Use an empty string when an entity is not present.",
+    "Use string values for all entities.",
+    "Do not infer entities that are not explicitly supported by the input text.",
+    "Return valid JSON only."
+  ]
+}
