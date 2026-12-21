@@ -1,0 +1,116 @@
+DAY 1 - RAW DATASET AUDIT REPORT
+======================================
+Raw records: 5000
+Canonical batch files: 67
+Canonical batch record total: 5000
+Unique IDs: 5000
+Duplicate IDs: 0
+Missing IDs in documented range: 0
+Unexpected IDs: 0
+Invalid JSON: 0
+13-key dictionary records: 4925
+Span-list annotation records: 75
+Non-string dictionary values: 0
+Empty string values: 16600
+Invalid date values: 0
+Duplicate narrative groups: 0
+Repeated annotation signatures (not record duplicates): 4
+
+DICTIONARY SCHEMA DISTRIBUTION
+2150 records | 13 keys | company_name, disposition_date, filing_id, filing_status, filing_type, jurisdiction, product, product_type, requested_effective_date, state_tracking_number, sub_toi, submission_date, toi
+2775 records | 13 keys | carrier, disposition_date, filing_id, filing_status, filing_type, jurisdiction, product, product_type, requested_effective_date, state_tracking_number, sub_toi_code, submission_date, toi_code
+
+EMPTY STRING COUNTS
+carrier: 86
+company_name: 224
+disposition_date: 2672
+filing_id: 798
+filing_status: 894
+filing_type: 855
+jurisdiction: 299
+product: 620
+product_type: 1639
+requested_effective_date: 1580
+state_tracking_number: 2133
+sub_toi: 1265
+sub_toi_code: 941
+submission_date: 1023
+toi: 988
+toi_code: 583
+
+CANONICAL BATCH COUNTS
+entity_batch_001.jsonl: 50
+entity_batch_002.jsonl: 75
+entity_batch_003.jsonl: 75
+entity_batch_004.jsonl: 75
+entity_batch_005.jsonl: 75
+entity_batch_006.jsonl: 75
+entity_batch_007.jsonl: 75
+entity_batch_008.jsonl: 75
+entity_batch_009.jsonl: 75
+entity_batch_010.jsonl: 75
+entity_batch_011.jsonl: 75
+entity_batch_012.jsonl: 75
+entity_batch_013.jsonl: 75
+entity_batch_014.jsonl: 75
+entity_batch_015.jsonl: 75
+entity_batch_016.jsonl: 75
+entity_batch_017.jsonl: 75
+entity_batch_018.jsonl: 75
+entity_batch_019.jsonl: 75
+entity_batch_020.jsonl: 75
+entity_batch_021.jsonl: 75
+entity_batch_022.jsonl: 75
+entity_batch_023.jsonl: 75
+entity_batch_024.jsonl: 75
+entity_batch_025.jsonl: 75
+entity_batch_026.jsonl: 75
+entity_batch_027.jsonl: 75
+entity_batch_028.jsonl: 75
+entity_batch_029.jsonl: 75
+entity_batch_030.jsonl: 75
+entity_batch_031.jsonl: 75
+entity_batch_032.jsonl: 75
+entity_batch_033.jsonl: 75
+entity_batch_034.jsonl: 75
+entity_batch_035.jsonl: 75
+entity_batch_036.jsonl: 75
+entity_batch_037.jsonl: 75
+entity_batch_038.jsonl: 75
+entity_batch_039.jsonl: 75
+entity_batch_040.jsonl: 75
+entity_batch_041.jsonl: 75
+entity_batch_042.jsonl: 75
+entity_batch_043.jsonl: 75
+entity_batch_044.jsonl: 75
+entity_batch_045.jsonl: 75
+entity_batch_046.jsonl: 75
+entity_batch_047.jsonl: 75
+entity_batch_048.jsonl: 75
+entity_batch_049.jsonl: 75
+entity_batch_050.jsonl: 75
+entity_batch_051.jsonl: 75
+entity_batch_052.jsonl: 75
+entity_batch_053.jsonl: 75
+entity_batch_054.jsonl: 75
+entity_batch_055.jsonl: 75
+entity_batch_056.jsonl: 75
+entity_batch_057.jsonl: 75
+entity_batch_058.jsonl: 75
+entity_batch_059.jsonl: 75
+entity_batch_060.jsonl: 75
+entity_batch_061.jsonl: 75
+entity_batch_062.jsonl: 75
+entity_batch_063.jsonl: 75
+entity_batch_064.jsonl: 75
+entity_batch_065.jsonl: 75
+entity_batch_066.jsonl: 75
+entity_batch_067.jsonl: 75
+
+NOTES
+Only entity_batch_NNN.jsonl files are counted as canonical batches.
+Backup and converted copies are excluded from the canonical batch count.
+The 75 span-list records have a different annotation representation.
+Old and new dictionary schemas both have 13 keys but differ in field names.
+Repeated annotation signatures do not establish duplicate records.
+Original batch files and consolidated raw dataset were not modified.

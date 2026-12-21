@@ -1,0 +1,43 @@
+DAY 2 - SPAN ANNOTATION INTEGRITY AUDIT
+============================================================
+Span-list records: 75
+Invalid JSON lines: 0
+Total spans: 812
+Valid offset ranges: 812
+Invalid offset ranges: 0
+Exact text matches: 810
+Text mismatches: 2
+Duplicate spans: 0
+
+LABEL COUNTS
+----------------------------------------
+COMPANY_NAME: 75
+NAIC_CODE: 75
+FILING_TYPE: 75
+SERFF_ID: 75
+JURISDICTION: 75
+CITY: 75
+TOI: 75
+LINE_OF_BUSINESS: 75
+FILING_STATUS: 75
+SUBMISSION_DATE: 75
+EFFECTIVE_DATE: 62
+
+RECORDS MISSING EACH EXPECTED LABEL
+----------------------------------------
+CITY: 0
+COMPANY_NAME: 0
+EFFECTIVE_DATE: 13
+FILING_STATUS: 0
+FILING_TYPE: 0
+JURISDICTION: 0
+LINE_OF_BUSINESS: 0
+NAIC_CODE: 0
+SERFF_ID: 0
+SUBMISSION_DATE: 0
+TOI: 0
+
+DETAILED ISSUES
+----------------------------------------
+ENT00985: Entity 10 text mismatch | stored='2026-07-01' | extracted='2026-07-15' | start=216 end=226
+ENT00992: Entity 10 text mismatch | stored='2026-07-01' | extracted='2026-07-15' | start=217 end=227

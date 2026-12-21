@@ -1,0 +1,130 @@
+# DAY 5 – SENIOR APPROVAL AND DECISION TRACKER
+
+Project: US Health Insurance Entity Extraction
+Source dataset: entity_dataset_combined_raw_5000.jsonl
+Total records: 5,000
+
+## 1. Purpose
+
+This tracker consolidates the decisions requiring senior review before canonical schema finalization, dataset transformation, ground-truth freezing, train/validation/test splitting, and Qwen model training.
+
+All decisions below remain pending until explicitly reviewed and approved by the senior reviewer.
+
+## 2. Dataset Structure
+
+| Representation | Records |
+|---|---:|
+| OLD dictionary schema | 2,150 |
+| NEW dictionary schema | 2,775 |
+| SPAN_LIST | 75 |
+| Total | 5,000 |
+
+Both dictionary schemas contain 13 fields. OLD and NEW must remain separate until approved.
+
+## 3. Senior Decision Register
+
+| ID | Decision required | Current position | Approval |
+|---|---|---|---|
+| D01 | Canonical schema | OLD and NEW both preserved | Pending |
+| D02 | OLD-to-NEW field mapping | Preliminary mapping matrix exists | Pending |
+| D03 | Company name vs carrier | Candidate equivalent | Pending |
+| D04 | Product and jurisdiction boundaries | Candidate equivalent; rules need confirmation | Pending |
+| D05 | Product-type classification | Explicit-only rule; ambiguous categories unresolved | Pending |
+| D06 | Filing-status taxonomy | OLD four statuses; NEW has 40 distinct values | Pending |
+| D07 | Filing-type normalization | Multiple-category formatting needs rules | Pending |
+| D08 | TOI/Sub-TOI mapping | Authoritative cross-reference required | Pending |
+| D09 | Filing ID vs state tracking number | Separate concepts must be preserved | Pending |
+| D10 | Date extraction and normalization | YYYY-MM-DD; event meaning must be explicit | Pending |
+| D11 | SPAN_LIST conversion | 75 records; conversion policy unresolved | Pending |
+| D12 | Ground-truth acceptance criteria | Review evidence inventoried; no gold set frozen | Pending |
+| D13 | Ground-truth record selection | Requires approved selection and review procedure | Pending |
+| D14 | Train/validation/test split design | Design preparation completed; actual split not created | Pending |
+| D15 | Qwen SFT output format | Existing 425-record OLD-schema pilot only | Pending |
+| D16 | Qwen training authorization | No final training dataset or authorization | Pending |
+| D17 | Reviewed-copy corrections | Source evidence documented; senior sign-off required | Pending |
+
+## 4. Evidence Available for Review
+
+### 4.1 Schema and dataset audit
+
+- Canonical raw dataset contains 5,000 records.
+- OLD: 2,150.
+- NEW: 2,775.
+- SPAN_LIST: 75.
+- Day 2 schema decision matrix is available.
+- Day 3 split-design readiness reports are available.
+
+### 4.2 Ground-truth candidate evidence
+
+- Filing-status semantic review: 1,434 unique IDs.
+- Filing-type source review: 1,579 unique IDs.
+- Combined unique filing review coverage: 1,825 OLD-schema IDs.
+- Product-type manual review and full-source review artifacts are available.
+- Reviewed NEW-schema copies contain documented TOI/date corrections.
+- Qwen pilot: 425 records with 425 exact narrative-to-source matches.
+- Pilot comparison: 342 exact matches and 83 product_type-only differences.
+- The 83 differences include 78 explicit-source omissions and 5 cases requiring classification clarification.
+
+These artifacts are evidence for review, not an approved gold dataset.
+
+### 4.3 Qwen pilot limitations
+
+- Pilot uses the OLD 13-key schema.
+- Source IDs were recovered through exact narrative matching; they are not embedded in the pilot records.
+- All 83 annotation differences concern product_type.
+- The pilot must not be treated as final training or evaluation data.
+
+## 5. Questions for Senior Reviewer
+
+1. Which schema should be the canonical training and inference schema?
+2. Should OLD and NEW records be trained separately or transformed using an approved mapping?
+3. What authoritative TOI/Sub-TOI reference should be used?
+4. What is the approved filing-status taxonomy and mapping?
+5. What explicit product_type classification rules should annotators follow?
+6. How should filing types with multiple categories be represented?
+7. What is the approved SPAN_LIST conversion policy?
+8. What qualifies a record as accepted ground truth?
+9. What independent review and adjudication process is required?
+10. What split strategy and leakage-prevention criteria should be used?
+11. What exact Qwen SFT conversation format and schema should be approved?
+12. What conditions must be met before model training is authorized?
+
+## 6. Approval Record
+
+For each decision, record:
+
+- Decision ID.
+- Senior reviewer's decision.
+- Approved rule or reference document.
+- Approval date.
+- Any conditions or exceptions.
+- Implementation status.
+
+Do not mark a decision approved without explicit confirmation.
+
+## 7. Work Restrictions Until Approval
+
+- Do not modify canonical raw JSONL.
+- Do not merge OLD and NEW schemas.
+- Do not infer product types or TOI/Sub-TOI mappings.
+- Do not normalize filing statuses or filing types without approved rules.
+- Do not freeze a gold dataset.
+- Do not create final train/validation/test splits.
+- Do not start Qwen training.
+- Preserve all original and reviewed-copy artifacts.
+
+## 8. Day 5 Current Status
+
+Senior approval: Pending.
+
+Canonical schema: Not approved.
+
+Ground truth: Not frozen.
+
+Dataset splits: Not created.
+
+Qwen training: Not authorized.
+
+Canonical raw dataset: Unchanged.
+
+NEXT ACTION: Obtain senior decisions and record each approval before implementing any dependent transformation or training step.	

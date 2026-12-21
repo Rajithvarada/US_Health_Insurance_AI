@@ -1,0 +1,64 @@
+﻿US HEALTH INSURANCE – ENTITY EXTRACTION
+GROUND-TRUTH REVIEW INSTRUCTIONS
+=================================
+
+Purpose:
+Review 750 provisional test records and verify the correctness of all 13 entity annotations.
+
+Expected entities:
+1. carrier
+2. disposition_date
+3. filing_id
+4. filing_status
+5. filing_type
+6. jurisdiction
+7. product
+8. product_type
+9. requested_effective_date
+10. state_tracking_number
+11. sub_toi_code
+12. submission_date
+13. toi_code
+
+Review guidelines:
+1. Read the complete original_text before reviewing annotations.
+2. Verify every entity against explicit evidence in the text.
+3. Do not infer missing values.
+4. Keep an entity value empty when the information is not explicitly available.
+5. Check date values and YYYY-MM-DD formatting.
+6. Verify filing_status mappings against the approved annotation guidelines.
+7. Check that filing_id and state_tracking_number are not confused.
+8. Verify TOI and Sub-TOI values independently.
+9. Flag ambiguous or insufficiently supported records.
+10. Do not delete records during review.
+
+All-empty records:
+There are 37 candidate negative examples.
+Confirm whether each text genuinely contains no target filing entities.
+Do not automatically classify all-empty records as correct.
+
+CSV review columns:
+review_status:
+- Pending
+- Reviewed
+
+reviewer_decision:
+- Approved
+- Correction Required
+- Ambiguous
+- Negative Example Approved
+
+correction_required:
+Specify the entity field requiring correction, or leave empty.
+
+reviewer_comments:
+Explain the evidence or reason for the decision.
+
+Finalization:
+Do not freeze the test set until reviewer feedback is received,
+corrections are applied, and final validation passes.
+
+Current status:
+750 records are provisional.
+Domain review is pending.
+Ground truth is NOT frozen.

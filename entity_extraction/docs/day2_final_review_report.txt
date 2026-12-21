@@ -1,0 +1,65 @@
+﻿# Day 2 â€“ Final Review Report
+
+## 1. Dataset scope
+- Total records: 5,000
+- OLD dictionary records: 2,150
+- NEW dictionary records: 2,775
+- SPAN_LIST records: 75
+- Invalid JSON records: 0
+
+## 2. Completed audit activities
+- Schema inventory and field distribution.
+- OLD vs NEW schema comparison.
+- SPAN_LIST structure and offset integrity audit.
+- Filing-status distribution audit.
+- Product-type distribution audit.
+- Keyword-based product-type candidate extraction.
+- Selected manual product-type sample inspections.
+- Source-text comparison for all 13 field relationships.
+- Preliminary schema decision matrix.
+- Manual review log creation.
+- Audit deliverable existence verification.
+
+## 3. Key findings
+- OLD and NEW schemas each contain 13 fields.
+- SPAN_LIST uses a separate annotation representation.
+- OLD and NEW have different TOI/Sub-TOI representations.
+- NEW schema contains 40 distinct filing-status values.
+- Product-type ambiguity requires approved classification rules.
+- 1,219 product-type keyword candidates were identified; only selected samples were manually reviewed.
+- SPAN_LIST audit identified 2 stored-text mismatches and 13 missing EFFECTIVE_DATE spans.
+- All inspected date examples matched their source text.
+
+## 4. Confirmed proposed corrections
+- ENT00985 EFFECTIVE_DATE: 2026-07-01 â†’ 2026-07-15.
+- ENT00992 EFFECTIVE_DATE: 2026-07-01 â†’ 2026-07-15.
+
+Both are recorded in the manual review log. Neither has been applied to the raw dataset.
+
+## 5. Internal Decisions and Senior Approval Gate
+
+Internal project decisions are documented separately:
+- Preserve OLD and NEW schemas separately; do not apply guessed mappings.
+- Preserve original status and filing-type values; document normalization separately.
+- Do not infer product type, jurisdiction, carrier, or tracking identifiers without source evidence.
+- Keep B013 quarantined until its conversion and validation rules are established.
+- Resolve record-level annotation issues through source evidence and documented extraction rules.
+
+The explicit senior approval gate before training is limited to:
+- Qwen-specific training JSONL format.
+- Three to four representative Qwen-formatted records.
+
+## 6. Data preservation
+- Original raw dataset remains unchanged.
+- Audit reports and findings are stored separately.
+- No automatic schema conversion or annotation correction has been performed.
+
+## 7. Final Status
+
+**Day 2 audit and documentation: COMPLETED.**
+
+**Annotation certification and ground-truth verification: Not yet complete.**
+
+**Senior approval:** Required for Qwen-specific JSONL format and representative samples before training.
+
+This checkpoint does not claim full annotation certification or training readiness.

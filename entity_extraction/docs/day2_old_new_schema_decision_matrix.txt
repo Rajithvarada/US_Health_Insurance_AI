@@ -1,0 +1,82 @@
+# Day 2 – OLD vs NEW Schema Decision Matrix
+
+## 1. Audit scope
+
+- Source: entity_dataset_combined_raw_5000.jsonl
+- Total records: 5,000
+- OLD dictionary schema: 2,150 records
+- NEW dictionary schema: 2,775 records
+- SPAN_LIST representation: 75 records
+- OLD and NEW schemas each contain 13 entity fields.
+- Sample inspections: 8 records per schema for company/carrier, TOI and Sub-TOI; 10 per schema for filing fields; 5 per schema for dates; 8 per schema for jurisdiction, product and product_type.
+- No raw records modified.
+
+## 2. Field mapping decision matrix
+
+| OLD field | NEW field | Preliminary assessment | Decision |
+|---|---|---|---|
+| company_name | carrier | Both represent insurer/company names in inspected samples | Candidate mapping; senior approval pending |
+| jurisdiction | jurisdiction | Same state/jurisdiction concept in inspected samples | Candidate equivalent |
+| product | product | Both represent insurance product or coverage descriptions | Candidate equivalent; annotation boundaries need consistency |
+| product_type | product_type | Both use Personal/Commercial categories | Rules and ambiguous classifications require approval |
+| filing_id | filing_id | Both contain filing identifiers | Candidate equivalent |
+| filing_type | filing_type | Both represent filing categories; multiple-category formatting differs | Mapping candidate; normalization rule pending |
+| filing_status | filing_status | Four shared statuses observed; NEW has 40 distinct values | Taxonomy mapping pending |
+| toi | toi_code | OLD descriptive values; NEW code values | No direct mapping without reference table |
+| sub_toi | sub_toi_code | OLD descriptive values; NEW code values | No direct mapping without reference table |
+| submission_date | submission_date | Same date concept and YYYY-MM-DD representation in inspected samples | Candidate equivalent |
+| requested_effective_date | requested_effective_date | Same date concept and representation in inspected samples | Candidate equivalent |
+| disposition_date | disposition_date | Same date concept and representation in inspected samples | Candidate equivalent |
+| state_tracking_number | state_tracking_number | Both contain tracking-like identifiers | Candidate equivalent; preserve distinction from filing_id |
+
+## 3. Important unresolved decisions
+
+### A. Company name and carrier
+Confirm whether both fields follow the same legal-entity naming and extraction rules.
+
+### B. TOI and Sub-TOI
+Obtain an authoritative cross-reference table between OLD descriptive values and NEW codes. Do not derive mappings from names or assumptions.
+
+### C. Filing status
+Approve a complete status taxonomy and explicit mapping rules. Preserve distinctions such as:
+- Rejected vs Disapproved
+- Submitted vs Filed vs Accepted for Filing
+- Pending vs Under Review
+- Withdrawal-related statuses
+- Objection and departmental review statuses
+
+### D. Filing type
+Define how multiple filing categories are represented, ordered, and separated. Do not normalize automatically.
+
+### E. Product type
+Approve explicit classification rules for Personal and Commercial. Resolve ambiguous categories such as Medicaid, Medicare Supplement, Employer Group, Small Group, Auto, and Homeowners.
+
+### F. Product and jurisdiction
+Confirm annotation boundaries and extraction rules for both schemas.
+
+### G. Identifier fields
+Confirm filing ID and state tracking number definitions. Never interchange these fields based only on identifier format.
+
+### H. Dates
+Confirm date extraction and normalization rules, including source-text support and empty values.
+
+## 4. Conversion restrictions
+
+Until senior approval:
+1. Keep OLD and NEW records separate.
+2. Do not rename fields or merge schemas.
+3. Do not automatically populate empty strings.
+4. Do not convert descriptive TOI/Sub-TOI values into codes without an approved mapping.
+5. Do not normalize or merge filing statuses.
+6. Preserve original record IDs and source text.
+7. Keep SPAN_LIST records separate until their conversion method is approved.
+
+## 5. Current conclusion
+
+The OLD and NEW schemas have 13 fields each. Sample inspections support several candidate field relationships, but do not establish complete dataset-wide equivalence.
+
+A canonical schema and conversion specification must be approved by the senior reviewer before transformation or model-training dataset preparation.
+
+**Status: Preliminary audit completed; senior decisions pending.**
+
+**Raw dataset remains unchanged.**

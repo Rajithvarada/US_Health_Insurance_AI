@@ -1,0 +1,201 @@
+# DAY 4 – GROUND-TRUTH READINESS REPORT
+
+Project: US Health Insurance Entity Extraction
+
+## 1. Objective
+
+Inventory existing review artifacts, inspect candidate annotation evidence, recover Qwen pilot provenance, and assess readiness for preparing an approved ground-truth dataset.
+
+No gold dataset was selected or frozen during this audit.
+
+## 2. Dataset Context
+
+- Canonical raw records: 5,000
+- OLD schema: 2,150
+- NEW schema: 2,775
+- SPAN_LIST: 75
+- Total: 5,000
+- Canonical raw modified: No
+
+The OLD and NEW schemas remain separate. No approved schema mapping or unified taxonomy has been established.
+
+## 3. Existing Review Artifact Inventory
+
+### 3.1 Product-Type Review
+
+`product_type_manual_review.csv`
+- Records: 47
+- Unique IDs: 47
+- All 47 remain pending senior classification rules.
+- Categories: Medicaid 20, Marketplace 16, Group or Employer 10, Notice or Informational 1.
+
+`old_product_type_manual_review.csv`
+- Unique IDs: 48
+- Group/Commercial wording: 43
+- Personal-line wording: 5
+
+`old_product_type_full_source_review.csv`
+- Unique IDs: 164
+- Personal wording: 93
+- No direct keyword/manual review: 48
+- Commercial wording: 23
+
+These review files are candidate evidence, not approved gold labels.
+
+### 3.2 Filing-Status Review
+
+`filing_status_semantic_review.csv`
+- Records: 1,434
+- Unique IDs: 1,434
+- SemanticMatch=True: 1,434
+- Approved: 459
+- Pending: 434
+- Rejected: 291
+- Withdrawn: 250
+
+SemanticMatch=True does not establish gold approval or senior sign-off.
+
+### 3.3 Filing-Type Review
+
+`filing_type_source_review.csv`
+- Records: 1,579
+- Unique IDs: 1,579
+- UnsupportedTerms empty: 1,577
+- Rate flagged: 1
+- Form flagged: 1
+
+The screening result is not equivalent to complete annotation validation.
+
+### 3.4 Combined Filing Review Coverage
+
+- Filing-status review IDs: 1,434
+- Filing-type review IDs: 1,579
+- Overlap: 1,188
+- Combined unique IDs: 1,825
+- Found in canonical raw: 1,825
+- Missing from canonical raw: 0
+- All belong to OLD schema.
+- OLD records not covered by these two review files: 325.
+
+Review-file row counts must not be added together as unique reviewed records.
+
+## 4. Existing Manual Review Log
+
+`encoding_review/manual_review_log.csv`
+
+- Records: 19
+- Unique IDs: 19
+
+Recorded status distribution:
+- Reviewed - source supported: 8
+- Corrected in reviewed copy - pending senior approval: 2
+- Pending senior review: 2
+- Reviewed - no correction identified: 2
+- Reviewed - pending senior extraction-rule approval: 2
+- Pending manual review: 1
+- Reviewed - 1 confirmed candidate; 41 no-date cases: 1
+- Reviewed - 1 unresolved contradiction; senior clarification required: 1
+
+These entries document review activity and unresolved decisions. They do not independently establish a frozen gold dataset.
+
+## 5. NEW-Schema Reviewed Copies
+
+`new_schema_records_reviewed.jsonl`
+- Records: 2,775
+- Invalid JSON: 0
+- IDs: ENT02276–ENT05050
+
+`new_schema_toi_reviewed.jsonl`
+- Records: 2,775
+- Invalid JSON: 0
+- Same ID set.
+
+Differences identified:
+- 44 records have source-supported TOI code additions in the reviewed copy.
+- These 44 corrections are documented and source-verified, pending senior approval.
+- 12 parent-code cases were reviewed and left empty because derivation rules are not approved.
+- One disposition-date correction exists for ENT02286 in the reviewed copy, pending senior approval.
+
+Canonical raw remains unchanged.
+
+## 6. Qwen Pilot Provenance and Annotation Evidence
+
+Pilot file: `entity_dataset_qwen_sft.jsonl`
+
+- Pilot records: 425
+- Exact unique narrative matches: 425
+- Ambiguous matches: 0
+- Unmatched records: 0
+- Recovered canonical IDs: 425
+- All 425 belong to OLD schema.
+
+Annotation comparison:
+- Exact 13-field matches: 342
+- Product-type-only differences: 83
+- Invalid assistant JSON: 0
+- Key-set mismatches: 0
+
+Among the 83 differences:
+- 78 source narratives explicitly support Personal or Commercial.
+- 5 require classification-rule clarification.
+- All 83 pilot values are empty while canonical values are populated.
+
+The five clarification candidates are ENT00362, ENT00378, ENT00388, ENT00402, and ENT00434.
+
+The 425-record pilot is an experimental SFT artifact, not approved ground truth.
+
+## 7. Annotation Guideline Constraints
+
+The existing annotation guidelines require:
+- Explicit source support for extracted values.
+- No guessing or inference.
+- No automatic product-type derivation from product name, TOI, Sub-TOI, market terminology, or carrier identity.
+- Approved classification rules for broad categories.
+- Approved reference mapping before deriving parent TOI from Sub-TOI.
+
+These rules must be respected until senior-approved changes are documented.
+
+## 8. Ground-Truth Readiness Assessment
+
+Existing evidence is available for:
+- OLD-schema filing-status review.
+- OLD-schema filing-type review.
+- Product-type candidate review.
+- NEW-schema TOI reviewed copies.
+- Qwen pilot provenance and annotation comparison.
+- Manual review decisions and unresolved cases.
+
+However:
+- Review artifacts have different scopes and overlap.
+- Not all 5,000 records have approved ground-truth annotations.
+- NEW-schema review coverage is not established by the OLD filing-status and filing-type review files.
+- Product-type classification rules remain unresolved for several candidate groups.
+- Reviewed-copy corrections remain subject to senior approval.
+- No final gold selection or freeze has occurred.
+
+## 9. Pending Senior Decisions
+
+1. Canonical schema and OLD/NEW schema handling.
+2. OLD-to-NEW field mapping.
+3. Filing-status taxonomy and normalization.
+4. Product-type classification rules.
+5. TOI and Sub-TOI mapping and derivation.
+6. Filing-type normalization.
+7. SPAN_LIST conversion policy and identified mismatches.
+8. Ground-truth selection and acceptance criteria.
+9. Train, validation, and evaluation split design.
+10. Qwen SFT data format and training authorization.
+
+## 10. Day 4 Conclusion
+
+Day 4 ground-truth candidate inventory and provenance inspection are substantially completed.
+
+Existing review artifacts provide useful source evidence and candidate annotations. However, they are not yet an approved, unified ground-truth dataset.
+
+No final gold dataset was selected or frozen. No split files were created. No training was started.
+
+Canonical raw data remains unchanged.
+
+Senior approval remains pending.
+
+NEXT PHASE: Day 5 – Senior Approval and Decision Tracking.

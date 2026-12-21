@@ -1,0 +1,116 @@
+DAY 2 - SCHEMA INVENTORY REPORT
+============================================================
+Source: D:\AI_Projects\US_Health_Insurance_AI\entity_extraction\data\processed\entity_dataset_combined_raw_5000.jsonl
+Total records: 5000
+Invalid JSON lines: 0
+
+SCHEMA DISTRIBUTION
+----------------------------------------
+OLD: 2150
+SPAN_LIST: 75
+NEW: 2775
+
+EMPTY AND NON-EMPTY FIELD COUNTS
+----------------------------------------
+
+[OLD SCHEMA]
+company_name: empty=224, non_empty=1926
+disposition_date: empty=1190, non_empty=960
+filing_id: empty=564, non_empty=1586
+filing_status: empty=716, non_empty=1434
+filing_type: empty=571, non_empty=1579
+jurisdiction: empty=245, non_empty=1905
+product: empty=444, non_empty=1706
+product_type: empty=759, non_empty=1391
+requested_effective_date: empty=1117, non_empty=1033
+state_tracking_number: empty=1332, non_empty=818
+sub_toi: empty=1265, non_empty=885
+submission_date: empty=721, non_empty=1429
+toi: empty=988, non_empty=1162
+
+[NEW SCHEMA]
+carrier: empty=86, non_empty=2689
+disposition_date: empty=1482, non_empty=1293
+filing_id: empty=234, non_empty=2541
+filing_status: empty=178, non_empty=2597
+filing_type: empty=284, non_empty=2491
+jurisdiction: empty=54, non_empty=2721
+product: empty=176, non_empty=2599
+product_type: empty=880, non_empty=1895
+requested_effective_date: empty=463, non_empty=2312
+state_tracking_number: empty=801, non_empty=1974
+sub_toi_code: empty=941, non_empty=1834
+submission_date: empty=302, non_empty=2473
+toi_code: empty=583, non_empty=2192
+
+FILING STATUS DISTRIBUTION
+----------------------------------------
+
+[OLD]
+Approved: 459
+Pending: 434
+Rejected: 291
+Withdrawn: 250
+
+[NEW]
+Approved: 607
+Pending: 382
+Rejected: 327
+Withdrawn: 281
+Filed: 156
+Under Review: 139
+Disapproved: 116
+Assigned to Analyst: 97
+Accepted for Filing: 94
+Acknowledged: 92
+Submitted: 80
+Accepted: 76
+Pending Review: 35
+Awaiting Response: 20
+Pending Objection: 17
+Informational Filing: 15
+Open: 15
+Objection Issued: 12
+Pending Actuarial Review: 4
+In Progress: 3
+Under Actuarial Review: 3
+Open - In Review: 3
+Awaiting Carrier Response: 2
+Approved with Modifications: 2
+Objection Letter Sent: 2
+Pending Department Action: 2
+Open - Pending Response: 2
+Pending Departmental Action: 1
+Open - In Actuarial Review: 1
+Pending Objection Response: 1
+Withdrawn by Filer: 1
+Open - Pending Legal Review: 1
+Open - Actuarial Review: 1
+Pending Final Sign-Off: 1
+Open - Under Actuarial Examination: 1
+In Actuarial Review: 1
+Approved with Conditions: 1
+Open - Under Review: 1
+Pending Carrier Response: 1
+Actuarial Review: 1
+
+DATE FORMAT ISSUES
+----------------------------------------
+No date-format issues detected.
+
+SPAN-LIST ENTITY TYPES
+----------------------------------------
+COMPANY_NAME: 75
+NAIC_CODE: 75
+FILING_TYPE: 75
+SERFF_ID: 75
+JURISDICTION: 75
+CITY: 75
+TOI: 75
+LINE_OF_BUSINESS: 75
+FILING_STATUS: 75
+SUBMISSION_DATE: 75
+EFFECTIVE_DATE: 62
+
+INVALID JSON DETAILS
+----------------------------------------

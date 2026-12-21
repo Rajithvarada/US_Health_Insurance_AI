@@ -1,0 +1,114 @@
+DAY 2 - CONSOLIDATED PRODUCT TYPE AUDIT FINDINGS
+
+Project: US Health Insurance Entity Extraction
+Source dataset: entity_dataset_combined_raw_5000.jsonl
+Audit scope: OLD and NEW schema product_type consistency
+
+1. AUTOMATED AUDIT SUMMARY
+
+Total records: 5,000
+OLD schema records: 2,150
+NEW schema records: 2,775
+SPAN_LIST records: 75
+
+Distinct populated product_type values:
+- OLD: Commercial, Personal
+- NEW: Commercial, Personal
+
+Empty product_type:
+- OLD: 759
+- NEW: 880
+
+Keyword-based manual review candidates: 1,219
+
+Important:
+The 1,219 records are keyword-matched candidates, not confirmed annotation errors. Manual samples are not exhaustive.
+
+2. MANUAL REVIEW SAMPLES DOCUMENTED
+
+The following category samples were inspected:
+
+- NEW Medicaid: 10 records
+- OLD Auto: 10 records
+- OLD Umbrella: 10 records
+- OLD Flood: 12 records
+- OLD Homeowners: 10 records
+- NEW Group: 10 records
+- NEW Employer: 10 records
+- OLD Group: 10 records
+
+Total inspected sample records: 82
+
+These are targeted samples and do not represent a complete manual review of all 1,219 candidates.
+
+3. KEY FINDINGS
+
+A. Medicaid
+- NEW Medicaid sample contains 4 empty product_type values and 6 Personal values.
+- Source text does not explicitly establish Personal or Commercial in these samples.
+- The same broad product category has inconsistent annotations.
+- Senior decision required on Medicaid mapping and TOI/Sub-TOI rules.
+
+B. Group and Employer
+- Group, Small Group, Large Group and Employer Group wording appears frequently.
+- Some records explicitly state Commercial.
+- Other populated Commercial values rely on group terminology or TOI codes.
+- Group terminology alone must not automatically determine product_type without an approved rule.
+
+C. Auto
+- Generic Auto wording does not always establish Personal or Commercial.
+- Explicit Personal Auto and Commercial Auto wording provides stronger evidence.
+- Carrier descriptions and product names need a consistent approved interpretation rule.
+
+D. Umbrella
+- Generic Umbrella wording may be ambiguous.
+- Explicit Personal Umbrella wording provides stronger evidence.
+- TOI/Sub-TOI-based classification requires approval.
+
+E. Flood
+- Several records contain Personal Flood evidence.
+- Federal Flood and Private Flood TOI distinctions need an approved mapping rule.
+- Generic flood endorsements may remain ambiguous.
+
+F. Homeowners
+- Generic Homeowners wording does not always establish product_type.
+- Explicit Personal Homeowners wording provides stronger evidence.
+- Carrier descriptions such as Personal Lines require an approved rule before classification.
+
+4. IMPORTANT QUALITY RISKS
+
+- Empty product_type fields may represent missing annotation or insufficient source evidence.
+- Populated values may lack explicit supporting wording.
+- The same product category may have inconsistent annotations.
+- OLD and NEW schemas must be reviewed independently.
+- TOI/Sub-TOI codes should not be used for automatic classification without approved mappings.
+- Keyword matching is only a candidate-screening technique, not proof of an annotation error.
+
+5. SENIOR APPROVAL DECISIONS REQUIRED
+
+1. Canonical product_type taxonomy and definition of Personal versus Commercial.
+2. Medicaid Managed Care classification.
+3. Group, Small Group, Large Group and Employer Group classification.
+4. Auto and Commercial Auto classification.
+5. Umbrella and Personal Umbrella classification.
+6. Flood, Federal Flood and Private Flood classification.
+7. Homeowners and Personal Homeowners classification.
+8. Whether carrier descriptions can support product_type.
+9. Whether TOI/Sub-TOI codes can support product_type.
+10. Rules for ambiguous or missing product_type values.
+
+6. DATA INTEGRITY AND CHANGE CONTROL
+
+- Original raw JSONL dataset has not been modified during this review.
+- No product_type values have been automatically filled.
+- No populated product_type values have been automatically changed.
+- Findings are documented separately for senior review.
+- OLD and NEW schemas remain separate pending approval.
+
+7. AUDIT CONCLUSION
+
+The automated audit established the current product_type vocabulary and empty-field counts. Targeted manual samples identified classification evidence gaps, inconsistent annotations and unresolved mapping decisions.
+
+The next action is senior approval of classification rules. Only after approval should a controlled correction proposal be prepared, reviewed and validated.
+
+Review status: DAY 2 PRODUCT TYPE AUDIT DOCUMENTED - PENDING SENIOR APPROVAL

@@ -1,0 +1,98 @@
+# Day 4 – Qwen Pilot Provenance and Annotation Audit
+
+Project: US Health Insurance Entity Extraction
+
+## 1. Objective
+
+Inspect the existing 425-record Qwen SFT pilot, recover its canonical source provenance, and compare its assistant annotations against the canonical raw dataset.
+
+## 2. Pilot Structure
+
+- Total records: 425
+- Invalid JSON records: 0
+- Top-level key: `text`
+- Source ID fields: None
+- Schema used: OLD 13-key schema
+- Each record contains system instructions, source narrative, and assistant JSON output.
+
+## 3. Source Provenance Reconciliation
+
+Exact source-narrative matching against `entity_dataset_combined_raw_5000.jsonl`:
+
+- Pilot records: 425
+- Exact unique matches: 425
+- Ambiguous matches: 0
+- Unmatched records: 0
+- Recovered canonical source IDs: 425
+- Matched schema: OLD, 425 records
+- Raw dataset modified: No
+
+## 4. Annotation Comparison
+
+- Exact 13-field matches: 342
+- Records with value differences: 83
+- Key-set mismatches: 0
+- Invalid assistant JSON: 0
+
+All 83 differences were exclusively in `product_type`.
+
+Difference direction:
+- Pilot empty, canonical populated: 83
+- Pilot populated, canonical empty: 0
+- Both populated but different: 0
+
+## 5. Product-Type Difference Review
+
+Canonical values among the 83 differences:
+
+- Commercial: 55
+- Personal: 28
+
+Source evidence review:
+
+- 78 records explicitly support Personal or Commercial wording in their source narratives.
+- 5 records require interpretation or clarification under the current explicit-only annotation policy.
+
+The five records requiring clarification:
+
+- ENT00362 – Personal Auto Physical Damage / Private Passenger Auto.
+- ENT00378 – Individual Term Life.
+- ENT00388 – Homeowners / Renters.
+- ENT00402 – Individual Deferred Annuity.
+- ENT00434 – Group Accident and Health / Group Life.
+
+## 6. Guideline Comparison
+
+The existing `configs/annotation_guidelines.md` states:
+
+- Extract only values explicitly supported by source text.
+- Do not infer Personal or Commercial from product names.
+- Do not automatically derive product type from TOI, Sub-TOI, market terminology, or carrier identity.
+- Broad classifications require an approved classification rule.
+
+Therefore, the five ambiguous cases must remain subject to senior clarification.
+
+The 78 explicitly supported cases indicate a product-type under-extraction issue in the Qwen pilot.
+
+## 7. Decisions and Restrictions
+
+- Do not automatically modify canonical annotations.
+- Do not overwrite the original Qwen pilot.
+- Do not assign invented source IDs.
+- Preserve exact source narrative and recovered ID provenance.
+- Do not classify the 425 pilot records as approved ground truth.
+- Obtain senior approval for any revised classification rules.
+
+## 8. Final Conclusion
+
+All 425 pilot records have reliable exact narrative matches to canonical source records.
+
+342 records match all 13 entity values exactly. The remaining 83 records differ only in product_type.
+
+The audit identified 78 source-supported classification omissions and 5 cases requiring clarification.
+
+The Qwen pilot is useful as an existing experimental SFT artifact, but it is not yet an approved final training or evaluation dataset.
+
+Canonical raw dataset remains unchanged.
+
+Senior approval remains pending.

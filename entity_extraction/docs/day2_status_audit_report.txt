@@ -1,0 +1,75 @@
+DAY 2 - FILING STATUS NORMALIZATION AUDIT
+============================================================
+OLD records: 2150
+NEW records: 2775
+Invalid JSON / status records: 0
+
+[OLD SCHEMA]
+----------------------------------------
+Empty filing_status: 716
+Distinct populated statuses: 4
+
+Approved | count=459 | KNOWN | examples=ENT00022, ENT00031, ENT00040
+Pending | count=434 | KNOWN | examples=ENT00027, ENT00033, ENT00038
+Rejected | count=291 | KNOWN | examples=ENT00025, ENT00035, ENT00042
+Withdrawn | count=250 | KNOWN | examples=ENT00150, ENT00162, ENT00170
+
+[NEW SCHEMA]
+----------------------------------------
+Empty filing_status: 178
+Distinct populated statuses: 40
+
+Approved | count=607 | KNOWN | examples=ENT02277, ENT02282, ENT02286
+Pending | count=382 | KNOWN | examples=ENT02276, ENT02281, ENT02283
+Rejected | count=327 | KNOWN | examples=ENT02279, ENT02285, ENT02291
+Withdrawn | count=281 | KNOWN | examples=ENT02280, ENT02287, ENT02294
+Filed | count=156 | KNOWN | examples=ENT02434, ENT02449, ENT02458
+Under Review | count=139 | KNOWN | examples=ENT02436, ENT02460, ENT02475
+Disapproved | count=116 | KNOWN | examples=ENT02430, ENT02446, ENT02461
+Assigned to Analyst | count=97 | KNOWN | examples=ENT02665, ENT02732, ENT02743
+Accepted for Filing | count=94 | KNOWN | examples=ENT02662, ENT02728, ENT02747
+Acknowledged | count=92 | KNOWN | examples=ENT02681, ENT02734, ENT02748
+Submitted | count=80 | KNOWN | examples=ENT03123, ENT03134, ENT03138
+Accepted | count=76 | KNOWN | examples=ENT02723, ENT02739, ENT02756
+Pending Review | count=35 | KNOWN | examples=ENT02426, ENT02439, ENT02445
+Awaiting Response | count=20 | KNOWN | examples=ENT03786, ENT03835, ENT03861
+Pending Objection | count=17 | KNOWN | examples=ENT03857, ENT03875, ENT03893
+Informational Filing | count=15 | KNOWN | examples=ENT03856, ENT03881, ENT03903
+Open | count=15 | KNOWN | examples=ENT03867, ENT03885, ENT03899
+Objection Issued | count=12 | KNOWN | examples=ENT02429, ENT02443, ENT02455
+Pending Actuarial Review | count=4 | KNOWN | examples=ENT02699, ENT02724, ENT03779
+In Progress | count=3 | KNOWN | examples=ENT02661, ENT03789, ENT03841
+Under Actuarial Review | count=3 | KNOWN | examples=ENT02668, ENT03795, ENT03822
+Open - In Review | count=3 | KNOWN | examples=ENT03783, ENT03815, ENT03828
+Awaiting Carrier Response | count=2 | KNOWN | examples=ENT02660, ENT03817
+Approved with Modifications | count=2 | KNOWN | examples=ENT02663, ENT02712
+Objection Letter Sent | count=2 | KNOWN | examples=ENT03781, ENT03831
+Pending Department Action | count=2 | KNOWN | examples=ENT03793, ENT03843
+Open - Pending Response | count=2 | KNOWN | examples=ENT03798, ENT03846
+Pending Departmental Action | count=1 | KNOWN | examples=ENT02653
+Open - In Actuarial Review | count=1 | KNOWN | examples=ENT02656
+Pending Objection Response | count=1 | KNOWN | examples=ENT02671
+Withdrawn by Filer | count=1 | KNOWN | examples=ENT02674
+Open - Pending Legal Review | count=1 | KNOWN | examples=ENT02678
+Open - Actuarial Review | count=1 | KNOWN | examples=ENT02682
+Pending Final Sign-Off | count=1 | KNOWN | examples=ENT02686
+Open - Under Actuarial Examination | count=1 | KNOWN | examples=ENT02690
+In Actuarial Review | count=1 | KNOWN | examples=ENT02697
+Approved with Conditions | count=1 | KNOWN | examples=ENT02703
+Open - Under Review | count=1 | KNOWN | examples=ENT02705
+Pending Carrier Response | count=1 | KNOWN | examples=ENT02711
+Actuarial Review | count=1 | KNOWN | examples=ENT03809
+
+CROSS-SCHEMA SHARED STATUS VALUES
+----------------------------------------
+Approved: OLD=459, NEW=607
+Pending: OLD=434, NEW=382
+Rejected: OLD=291, NEW=327
+Withdrawn: OLD=250, NEW=281
+
+INVALID RECORD DETAILS
+----------------------------------------
+
+NOTE:
+Internal normalization decisions must be resolved using source evidence and documented rules.
+Senior approval is required for the Qwen-specific JSONL format and representative samples before training.

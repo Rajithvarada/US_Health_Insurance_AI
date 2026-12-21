@@ -1,0 +1,70 @@
+# SENIOR REVIEW – ENTITY EXTRACTION PROJECT
+
+## 1. Project Status
+
+The 5,000-record synthetic US Health Insurance Entity Extraction dataset has completed its initial structural audit, schema review, annotation review preparation, split-design assessment, and ground-truth candidate inventory.
+
+No canonical raw records have been modified.
+
+## 2. Dataset Overview
+
+- Total records: 5,000
+- OLD schema: 2,150
+- NEW schema: 2,775
+- SPAN_LIST: 75
+- OLD and NEW schemas each contain 13 fields.
+
+## 3. Work Completed
+
+- Structural and data-quality audit.
+- OLD vs NEW schema comparison.
+- Product-type and filing-status review preparation.
+- Filing-type source review.
+- TOI/Sub-TOI review.
+- SPAN_LIST inspection.
+- Train/validation/test split-design preparation.
+- Ground-truth candidate inventory.
+- Qwen pilot provenance recovery and annotation comparison.
+
+## 4. Important Findings
+
+- OLD and NEW schemas have candidate field relationships, but no approved canonical mapping.
+- NEW schema contains 40 distinct filing-status values requiring taxonomy review.
+- Product-type classification requires clarification for broad market and product categories.
+- TOI/Sub-TOI conversion requires an authoritative reference.
+- The 425-record Qwen pilot has 425 exact source-narrative matches.
+- Pilot comparison found 342 exact annotation matches and 83 product_type-only differences.
+- Of those 83 differences, 78 have explicit source evidence and 5 require classification clarification.
+
+## 5. Decisions Requested
+
+1. Canonical schema and OLD/NEW handling.
+2. Field mapping and normalization rules.
+3. Product-type classification policy.
+4. Filing-status taxonomy.
+5. Filing-type normalization.
+6. TOI/Sub-TOI authoritative mapping.
+7. SPAN_LIST conversion policy.
+8. Ground-truth selection and acceptance criteria.
+9. Split strategy and leakage prevention.
+10. Qwen SFT format and training authorization.
+
+## 6. Approval and Implementation Policy
+
+All decisions remain pending until explicitly approved.
+
+No schema transformation, gold dataset freeze, final split generation, or model training will be performed before the required approvals.
+
+## 7. Supporting Documents
+
+- day2_old_new_schema_decision_matrix.txt
+- day3_split_design_readiness_report.txt
+- day4_ground_truth_readiness_report.txt
+- day4_qwen_pilot_provenance_and_annotation_audit.txt
+- day5_senior_approval_decision_tracker.txt
+
+## 8. Requested Outcome
+
+Obtain explicit decisions, approved reference documents, and any conditions from the senior reviewer.
+
+Record each decision in the Day 5 approval tracker before implementation.

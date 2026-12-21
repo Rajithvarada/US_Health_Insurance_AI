@@ -1,0 +1,84 @@
+DAY 2 - PRODUCT TYPE CONSISTENCY AUDIT
+============================================================
+OLD records: 2150
+NEW records: 2775
+Invalid JSON / field records: 0
+
+[OLD SCHEMA]
+----------------------------------------
+Empty product_type: 759
+Distinct product_type values: 2
+
+Commercial | count=761 | examples=ENT00023, ENT00031, ENT00036, ENT00045, ENT00047
+Personal | count=630 | examples=ENT00032, ENT00048, ENT00061, ENT00064, ENT00071
+
+MOST COMMON PRODUCT + PRODUCT_TYPE PAIRS
+Homeowners || Personal | count=13
+SierraPeak Group Vision || Commercial | count=12
+SummitGuard HDHP || Commercial | count=11
+RidgeLine Individual HMO || Personal | count=11
+PrairieView Dental Care || Personal | count=11
+Personal Auto || Personal | count=9
+personal auto || Personal | count=9
+individual health coverage || Personal | count=9
+ClearChoice PPO || Commercial | count=9
+Personal Homeowners || Personal | count=8
+Professional Liability || Commercial | count=7
+Umbrella Liability || Personal | count=7
+Commercial Property || Commercial | count=7
+General Liability || Commercial | count=6
+Workers Compensation || Commercial | count=6
+Private Passenger Auto || Personal | count=6
+Flood || Personal | count=6
+Cyber Liability || Commercial | count=6
+Inland Marine || Commercial | count=6
+Property || Commercial | count=6
+Auto || Commercial | count=6
+commercial property || Commercial | count=5
+Commercial Auto || Commercial | count=5
+Medicare Supplement Plan G || Personal | count=5
+Individual Dental PPO Plan || Personal | count=5
+
+[NEW SCHEMA]
+----------------------------------------
+Empty product_type: 880
+Distinct product_type values: 2
+
+Commercial | count=1174 | examples=ENT02279, ENT02288, ENT02299, ENT02304, ENT02312
+Personal | count=721 | examples=ENT02285, ENT02295, ENT02309, ENT02317, ENT02325
+
+MOST COMMON PRODUCT + PRODUCT_TYPE PAIRS
+Small Group PPO || Commercial | count=22
+Medicaid Managed Care || Personal | count=20
+Large Group PPO || Commercial | count=17
+Small Group EPO || Commercial | count=14
+Small Group HMO || Commercial | count=14
+Large Group HMO || Commercial | count=13
+Large Group EPO || Commercial | count=11
+Small Group HDHP || Commercial | count=11
+Individual HMO || Personal | count=9
+Medicare Advantage HMO || Personal | count=9
+Large Group HDHP || Commercial | count=9
+Bronze Saver HDHP || Personal | count=9
+Cornerstone Small Business PPO || Commercial | count=9
+Medicare Advantage PPO || Personal | count=8
+Gold Choice HMO || Personal | count=8
+Enterprise Small Group HMO || Commercial | count=8
+Medicare Supplement Plan G || Personal | count=7
+MainStreet Small Business PPO || Commercial | count=7
+NationalCorp Large Group PPO || Commercial | count=7
+SelectTier Large Employer EPO || Commercial | count=7
+Bronze Essential HDHP || Personal | count=7
+Small Group || Commercial | count=7
+Large Group || Commercial | count=7
+Medicare Supplement Plan N || Personal | count=6
+Individual Market HMO || Personal | count=6
+
+INVALID FIELD DETAILS
+----------------------------------------
+
+NOTE:
+This report identifies distributions and combinations only.
+A product-type combination is not automatically correct or incorrect.
+Semantic corrections require source-text review.
+No source records were modified.

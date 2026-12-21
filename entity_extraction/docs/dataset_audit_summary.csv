@@ -1,0 +1,16 @@
+﻿Metric,Value
+Raw records,5000
+Canonical batch files,67
+Canonical batch record total,5000
+Unique IDs,5000
+Duplicate IDs,0
+Missing IDs in documented range,0
+Unexpected IDs,0
+Invalid JSON,0
+13-key dictionary records,4925
+Span-list annotation records,75
+Non-string dictionary values,0
+Empty string values,16600
+Invalid date values,0
+Duplicate narrative groups,0
+Repeated annotation signatures (not record duplicates),4

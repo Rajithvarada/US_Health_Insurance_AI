@@ -1,0 +1,191 @@
+# DAY 3 - DATASET SPLIT DESIGN READINESS REPORT
+
+**Project:** US Health Insurance Entity Extraction  
+**Canonical Source:** `entity_dataset_combined_raw_5000.jsonl`
+
+## 1. DATASET INTEGRITY
+
+| Metric | Result |
+|---|---:|
+| Total records | 5,000 |
+| Unique IDs | 5,000 |
+| Duplicate IDs | 0 |
+| Invalid JSON | 0 |
+| OLD schema records | 2,150 |
+| NEW schema records | 2,775 |
+| SPAN_LIST records | 75 |
+| Invalid schema records | 0 |
+
+The canonical raw dataset remains unchanged.
+
+## 2. PRODUCT TYPE DISTRIBUTION
+
+**OLD schema**
+
+| Category | Records |
+|---|---:|
+| Personal | 630 |
+| Commercial | 761 |
+| Empty | 759 |
+
+**NEW schema**
+
+| Category | Records |
+|---|---:|
+| Personal | 721 |
+| Commercial | 1,174 |
+| Empty | 880 |
+
+**Combined dictionary counts**
+
+| Category | Records |
+|---|---:|
+| Personal | 1,351 |
+| Commercial | 1,935 |
+| Empty | 1,639 |
+
+These are reported dictionary counts across the schema groups. They should not be treated as mutually exclusive categories or used to infer a reconciled total without further verification.
+
+Empty product_type values must not be automatically populated.
+
+## 3. FILING TYPE DISTRIBUTION
+
+- Distinct schema + filing-type combinations: 95
+- Combinations present in 1–3 batches: 66
+- Combinations present in more than 3 batches: 29
+
+Batch-level category concentration must be considered during evaluation-set design.
+
+Rare combinations must not be automatically deleted or merged. Preserve their representation where feasible.
+
+## 4. RARE CATEGORY FINDINGS
+
+- Rare combinations (frequency <=3 batches): 66.
+- Rare filing categories should be considered during evaluation-set selection.
+- Where a rare category cannot be represented adequately in every split, document the limitation rather than artificially duplicating records.
+- Preserve original schema and category provenance.
+
+## 5. SCHEMA AND ANNOTATION CONSIDERATIONS
+
+- OLD and NEW schemas remain separate and follow their respective annotation rules.
+- Do not automatically map or merge OLD and NEW fields.
+- SPAN_LIST remains a separate quarantine group until an internally validated conversion specification is established.
+- Empty product_type values must remain empty unless explicit source evidence supports a correction.
+- Preserve original filing-status and filing-type values.
+- Any normalized status or filing-type grouping must be stored separately, with original values and provenance retained.
+- TOI and Sub-TOI decisions must follow documented source-evidence rules.
+- Do not infer missing values.
+- Annotation flags and text mismatches must be resolved through internal review and documented evidence.
+- No raw annotations have been modified as part of this split-design preparation.
+
+These are internal data-governance and annotation requirements, not blanket senior-approval blockers.
+
+## 6. DUPLICATE AND TEMPLATE-LEAKAGE FINDINGS
+
+The Day 5 duplicate and leakage audit provides additional evidence for split planning.
+
+**Original near-duplicate audit**
+- Candidate pairs reported: 18.
+- Manually inspected: 18.
+- Confirmed duplicate filing pairs: 0.
+
+**Expanded template similarity audit**
+- Canonical records scanned: 5,000.
+- Candidate pairs generated: 21,633.
+- Candidate pairs reported: 48.
+- Candidate pairs manually inspected: 48.
+- Confirmed duplicate filing pairs: 0.
+
+The expanded scan used rare character 5-gram candidate generation, with a maximum shingle frequency of 5, a SequenceMatcher threshold of 0.78, and a token Jaccard threshold of 0.65.
+
+**Important limitation:** This is a heuristic candidate-generation method. Shingles occurring more than five times were excluded, so similar pairs may have been missed. The results do not establish exhaustive zero-leakage clearance.
+
+**Batch relationship analysis of the 48 candidates**
+
+| Relationship | Pairs |
+|---|---:|
+| Same canonical batch | 44 |
+| Cross canonical batch | 4 |
+| Unmapped | 0 |
+| Total | 48 |
+
+All 48 pairs were mapped to canonical source batches.
+
+The four cross-batch relationships show that batch boundaries alone cannot guarantee template separation.
+
+The available `group1`–`group5` backup files examined for selected batches contain the same record IDs with differing entity annotations. They appear to be annotation/correction snapshots, not independently verified source groups. No reliable source-group assignment field or mapping process has been established.
+
+**Split-design implication:**
+- Do not rely on random record-level splitting alone.
+- Consider canonical batch membership as one grouping signal.
+- Account for identified cross-batch candidate relationships when assigning records.
+- Do not treat the 48 candidate pairs as confirmed duplicates.
+- Do not delete records merely because their narratives use similar templates.
+- Additional leakage checks may be needed after the proposed split is constructed.
+
+## 7. PROPOSED SPLIT DESIGN
+
+**Overall dataset:** 5,000 records.
+
+**Potential ground-truth/evaluation allocation:** 700–800 records, included within the 5,000 total.
+
+**Remaining records:** 4,200–4,300 records for training and validation, subject to final split design.
+
+Design requirements:
+
+1. Prevent record-level overlap between training, validation, and evaluation.
+2. Keep ground-truth/evaluation records completely out of training.
+3. Review near-duplicate and template-similarity relationships during assignment.
+4. Consider batch membership and identified cross-batch relationships.
+5. Preserve rare filing categories where feasible.
+6. Consider product_type and filing_type distributions.
+7. Keep OLD, NEW, and SPAN_LIST schema groups identifiable.
+8. Maintain source ID traceability for every assigned record.
+9. Manually verify selected ground-truth records against their source narratives.
+10. Freeze evaluation data after manual verification.
+11. Document the split seed, allocation logic, record IDs, and validation checks.
+
+No final train/validation/evaluation ratios or record assignments have been approved or created yet.
+
+## 8. APPROVAL AND DECISION RESPONSIBILITIES
+
+**Internal project decisions:**
+- Maintain separate OLD and NEW schema handling.
+- Keep SPAN_LIST quarantined pending a validated conversion specification.
+- Preserve original filing-status and filing-type values.
+- Resolve annotation issues through source evidence and documented rules.
+- Finalize leakage-aware split methodology and ground-truth selection.
+- Document all internal decisions and their evidence.
+
+These decisions should not be incorrectly described as senior approval requirements.
+
+**Explicit senior review gate before model training:**
+- Review the model-specific Qwen JSONL format.
+- Review 3–4 representative formatted training samples.
+- Obtain confirmation of the proposed format before proceeding with training.
+
+Training must not be described as approved until this gate is satisfied.
+
+## 9. FINAL STATUS
+
+| Activity | Status |
+|---|---|
+| Canonical dataset integrity verification | Completed |
+| Schema-group inventory | Completed |
+| Product-type and filing-type distribution review | Completed |
+| Rare-category findings | Completed |
+| Day 5 exact and near-duplicate audit | Completed |
+| Expanded template similarity candidate review | Completed |
+| Manual inspection of 48 candidate pairs | Completed |
+| Candidate-to-batch mapping | Completed |
+| Final split methodology | In progress |
+| Ground-truth record selection | Not started |
+| Train/validation/evaluation assignment | Not started |
+| Split leakage verification | Not started |
+| Qwen JSONL format and sample senior review | Pending |
+| Model training | Not started |
+
+**Raw dataset:** Unchanged.  
+**Record deletion or reassignment:** None.  
+**Current phase:** Day 3 split design preparation.  
+**Next activity:** Finalize the leakage-aware split methodology before selecting ground-truth records or generating split files.
