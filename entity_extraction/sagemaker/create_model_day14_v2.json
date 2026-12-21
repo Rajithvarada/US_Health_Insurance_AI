@@ -1,0 +1,11 @@
+{
+  "ModelName": "us-health-insurance-qwen-qlora-day14-v2",
+  "ExecutionRoleArn": "arn:aws:iam::667455045498:role/USHealthInsuranceSageMakerExecutionRole",
+  "Containers": [
+    {
+      "Image": "763104351884.dkr.ecr.ap-southeast-2.amazonaws.com/huggingface-pytorch-inference:2.6.0-transformers5.5.3-gpu-py312-cu124-ubuntu22.04",
+      "Mode": "SingleModel",
+      "ModelDataUrl": "s3://us-health-insurance-ai-2026-667455045498-ap-southeast-2-an/deployments/day14-20261219/model-v2.tar.gz"
+    }
+  ]
+}
