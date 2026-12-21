@@ -1,0 +1,44 @@
+# Day 2 – Jurisdiction, Product and Product Type Comparison
+
+## Inspection scope
+- 8 OLD dictionary records.
+- 8 NEW dictionary records.
+- Source text compared against jurisdiction, product, and product_type.
+- Read-only inspection. No raw records modified.
+
+## 1. Jurisdiction
+Both schemas use `jurisdiction`.
+
+Inspected populated values matched explicitly stated states in the source text. An empty value was retained where no jurisdiction was stated.
+
+Preliminary conclusion: Same field and extraction concept.
+
+## 2. Product
+Both schemas use `product`.
+
+OLD examples included named insurance products such as Shoreline Premier Homeowners, SafeRoute Auto, and TimberGuard Dwelling Fire.
+
+NEW examples included coverage descriptions such as small group PPO plan, Medicaid managed care dental benefits, and employer HMO endorsement.
+
+Preliminary conclusion: Same broad concept. Annotation boundaries and level of detail require consistent guidelines.
+
+## 3. Product Type
+Both schemas use `product_type`, with observed populated categories including Personal and Commercial in the overall inventory.
+
+Inspected examples:
+- OLD ENT00023: Commercial, with Commercial Form and Commercial General Liability in source text.
+- NEW ENT02279: Commercial, with explicit commercial health wording.
+- Several other records had empty product_type despite having product descriptions.
+
+Product names or market terms alone must not be used to automatically infer Personal or Commercial.
+
+## 4. Pending decisions
+- Approve product annotation boundaries.
+- Confirm jurisdiction extraction rules.
+- Define explicit evidence and approved classification rules for Personal and Commercial.
+- Resolve ambiguous cases such as Medicaid, Medicare Supplement, Employer Group, Small Group, Auto, and Homeowners.
+
+## 5. Limitations
+This inspection covers 8 records per schema. It is not a full dataset correctness audit.
+
+**No raw records were modified.**

@@ -1,0 +1,30 @@
+# Day 2 – OLD Group Product Type Priority Review
+
+## Review coverage
+- Total candidates reviewed: 9/9
+- Existing product_type: Empty for all 9 records
+
+## Findings
+
+1. ENT01559 – Group Vision Plan: Routine operational note, not a regulatory filing.
+2. ENT01589 – Group Health Benefit: Routine department notice, no filing details.
+3. ENT01611 – Group Long-Term Disability Income Policy: Filing; group wording alone does not establish Personal or Commercial.
+4. ENT01617 – Group Short-Term Disability Benefit Rider: Filing; classification unresolved.
+5. ENT01624 – Group Paid Family Leave Benefit Policy: Filing; classification unresolved.
+6. ENT01872 – WabashStop Group Protection: Source explicitly identifies a Personal policy filing. Candidate for Personal.
+7. ENT02224 – Small Group EPO Health Plan: Filing; Small Group wording alone does not establish classification.
+8. ENT02236 – Group Accident Medical Expense: Filing; classification unresolved.
+9. ENT02260 – Small Group EPO Health Plan: Filing; classification unresolved.
+
+## Decision
+- Do not infer Personal or Commercial from Group / Small Group wording alone.
+- ENT01872 has explicit Personal source evidence, but do not alter the raw annotation before approval.
+- Preserve empty values for unresolved cases.
+- Obtain senior-approved group product mapping rules.
+
+## Raw dataset
+No raw records modified.
+
+## Status
+OLD Group priority review completed: 9/9.
+Senior approval pending.

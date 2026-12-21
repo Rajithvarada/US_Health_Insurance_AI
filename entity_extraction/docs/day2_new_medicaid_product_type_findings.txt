@@ -1,0 +1,82 @@
+DAY 2 - NEW SCHEMA MEDICAID PRODUCT TYPE REVIEW
+
+Records inspected:
+ENT02277, ENT02303, ENT02340, ENT02354, ENT02434, ENT02440, ENT02456, ENT02475, ENT02488, ENT02497.
+
+OBSERVATIONS
+
+1. ENT02277:
+   Product: Medicaid managed care dental benefits
+   Product type: empty
+   Source does not explicitly state Personal or Commercial.
+   TOI H16, Sub-TOI H16.002.
+
+2. ENT02303:
+   Product: Medicaid managed care health plans
+   Product type: empty
+   Source does not explicitly state Personal or Commercial.
+
+3. ENT02340:
+   Product: Medicaid managed care plans
+   Product type: empty
+   Source does not explicitly state Personal or Commercial.
+
+4. ENT02354:
+   Product: Medicaid managed care
+   Product type: empty
+   Source does not explicitly state Personal or Commercial.
+   TOI H11P, Sub-TOI H11P.002.
+
+5. ENT02434:
+   Product: Medicaid Managed Care
+   Product type: Personal
+   Source does not explicitly state Personal or Commercial.
+   TOI HM01, Sub-TOI HM01.001.
+
+6. ENT02440:
+   Product: Medicaid Managed Care
+   Product type: Personal
+   Source does not explicitly state Personal or Commercial.
+   TOI HM01, Sub-TOI HM01.003.
+
+7. ENT02456:
+   Product: Medicaid Managed Care
+   Product type: Personal
+   Source does not explicitly state Personal or Commercial.
+   TOI HM01, Sub-TOI HM01.002.
+
+8. ENT02475:
+   Product: Medicaid Managed Care
+   Product type: Personal
+   Source does not explicitly state Personal or Commercial.
+   TOI HM01, Sub-TOI HM01.001.
+
+9. ENT02488:
+   Product: Medicaid Managed Care
+   Product type: Personal
+   Source does not explicitly state Personal or Commercial.
+   TOI HM01, Sub-TOI HM01.003.
+
+10. ENT02497:
+    Product: Medicaid Managed Care
+    Product type: Personal
+    Source does not explicitly state Personal or Commercial.
+    TOI HM01, Sub-TOI HM01.002.
+
+AUDIT CONCLUSION
+
+- 4 records have empty product_type.
+- 6 records are annotated Personal without explicit Personal wording in the supplied source text.
+- The same broad Medicaid Managed Care category has inconsistent empty and Personal annotations.
+- TOI codes differ between the two groups.
+- No classification correction or filling performed.
+- Raw dataset remains unchanged.
+
+DECISIONS PENDING SENIOR APPROVAL
+
+- Whether Medicaid Managed Care should map to Personal, Commercial, or another approved category.
+- Whether specific TOI/Sub-TOI codes determine product_type.
+- Whether Medicaid dental and health products follow the same rule.
+- Whether existing Personal annotations should be retained, corrected, or reviewed.
+
+Review status: DOCUMENTED - PENDING GUIDELINE APPROVAL

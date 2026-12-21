@@ -1,0 +1,43 @@
+
+DAY 3 - RARE FILING TYPE / PRODUCT TYPE COMBINATION AUDIT
+
+Source: entity_dataset_combined_raw_5000.jsonl
+
+Rare-combination threshold: count <= 3
+
+Total rare combinations: 78
+Records in rare combinations: 116
+
+OLD schema:
+11 rare combinations.
+
+NEW schema:
+67 rare combinations.
+
+Findings:
+1. Several NEW filing categories occur only once.
+2. Rare filing types include specialized rate, form, binder,
+   network adequacy and informational filing categories.
+3. Rare combinations include Personal, Commercial and empty
+   product_type values.
+4. OLD schema contains uncommon filing-type formatting variants.
+5. Similar-looking filing_type values have not been normalized.
+
+## INTERPRETATION
+
+- Rare combinations are not confirmed annotation errors.
+- Preserve rare combinations for evaluation-set planning wherever feasible.
+- Do not automatically delete, merge, or reclassify rare categories.
+- Consider OLD and NEW schema distributions separately.
+- Preserve original filing_type values and provenance.
+- Any normalized filing-type grouping must be maintained separately from the original annotation.
+- Empty product_type values must not be automatically populated.
+- Product-type classification and filing-type grouping must follow documented source-evidence rules.
+- If rare categories cannot be adequately represented in every split, document the limitation rather than duplicating records.
+
+These are internal annotation and dataset-design decisions, not blanket senior-approval requirements.
+No raw records modified.
+No records deleted.
+No train/validation/test split created.
+
+Status: RARE COMBINATION AUDIT COMPLETED.

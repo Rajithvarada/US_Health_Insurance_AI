@@ -1,0 +1,45 @@
+# Day 2 – Filing Fields Comparison
+
+## Inspection scope
+- 10 OLD dictionary records.
+- 10 NEW dictionary records.
+- Source: entity_dataset_combined_raw_5000.jsonl.
+- Read-only inspection. No raw records modified.
+
+## 1. Filing ID
+Both `filing_id` fields contain filing identifiers in the inspected records.
+
+Preliminary mapping: OLD `filing_id` ↔ NEW `filing_id`.
+
+## 2. State Tracking Number
+Both `state_tracking_number` fields contain tracking-like identifiers.
+
+Examples include:
+- OLD: OH-REG-55219, IL-2024-66201
+- NEW: MI-SERFF-884120, CO-SERFF-310984
+
+Preserve filing ID and state tracking number as separate fields. Do not interchange them based on identifier appearance alone.
+
+## 3. Filing Type
+OLD examples include Rate, Form, Rule, and Rate and Rule.
+
+NEW examples include Rate, Form, Rule, Form, Rate, and Form, Rate.
+
+Both appear to represent filing categories. Multiple-category formatting differs. Separator and ordering normalization require an approved rule.
+
+## 4. Filing Status
+Shared observed values include Approved, Pending, Rejected, and Withdrawn.
+
+The NEW schema has 40 distinct status values in the full inventory. Shared examples do not establish complete taxonomy equivalence.
+
+Do not automatically normalize or merge status values.
+
+## 5. Limitations
+This comparison covers 10 records per schema. It is preliminary and does not establish dataset-wide semantic equivalence.
+
+## 6. Pending decisions
+- Confirm filing ID and tracking-number definitions.
+- Approve multiple filing-type representation and normalization.
+- Approve cross-schema status mapping, including additional NEW statuses.
+
+**No raw records were modified.**

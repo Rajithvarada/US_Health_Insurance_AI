@@ -1,0 +1,36 @@
+# Day 2 – OLD Umbrella Product Type Priority Review
+
+## Review coverage
+- Total candidates reviewed: 43/43
+- Personal: 26
+- Commercial: 12
+- Empty: 5
+
+## Key findings
+
+### Empty records with explicit Personal evidence
+- ENT00592 – BlueRidge Personal Umbrella
+- ENT00613 – Personal Umbrella Excess Shield
+- ENT01179 – Peachtree Personal Umbrella
+
+These are candidates for Personal classification under an approved source-explicit annotation rule. No raw values were changed.
+
+### Other empty records
+- ENT01315 – General umbrella coverage description; not a specific filing.
+- ENT01379 – Umbrella policies filing; source does not explicitly establish Personal or Commercial.
+
+### Existing annotations
+Most populated Personal and Commercial annotations have corresponding source wording. Personal and Commercial umbrella products legitimately coexist.
+
+## Decision
+- Do not treat MIXED_PRODUCT_TYPE_VALUES as proof of an annotation error.
+- Do not infer classification from generic umbrella wording or carrier names.
+- Preserve original annotations pending approved guidelines.
+- Obtain senior approval for any proposed corrections.
+
+## Raw dataset
+No raw records modified.
+
+## Status
+OLD Umbrella priority review completed: 43/43.
+Senior approval pending.

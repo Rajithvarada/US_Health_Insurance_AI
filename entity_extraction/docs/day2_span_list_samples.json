@@ -1,0 +1,197 @@
+[
+  {
+    "id": "ENT00926",
+    "top_level_keys": [
+      "city",
+      "company_name",
+      "effective_date",
+      "entities",
+      "filing_status",
+      "filing_type",
+      "id",
+      "jurisdiction",
+      "line_of_business",
+      "naic_code",
+      "serff_tracking_number",
+      "submission_date",
+      "text",
+      "toi"
+    ],
+    "entities_sample": [
+      {
+        "text": "Northstar Mutual Insurance Co.",
+        "label": "COMPANY_NAME",
+        "start": 0,
+        "end": 30
+      },
+      {
+        "text": "19402",
+        "label": "NAIC_CODE",
+        "start": 37,
+        "end": 42
+      },
+      {
+        "text": "a rate filing",
+        "label": "FILING_TYPE",
+        "start": 54,
+        "end": 67
+      }
+    ]
+  },
+  {
+    "id": "ENT00927",
+    "top_level_keys": [
+      "city",
+      "company_name",
+      "effective_date",
+      "entities",
+      "filing_status",
+      "filing_type",
+      "id",
+      "jurisdiction",
+      "line_of_business",
+      "naic_code",
+      "serff_tracking_number",
+      "submission_date",
+      "text",
+      "toi"
+    ],
+    "entities_sample": [
+      {
+        "text": "Bridgewater Indemnity Corp.",
+        "label": "COMPANY_NAME",
+        "start": 0,
+        "end": 27
+      },
+      {
+        "text": "25814",
+        "label": "NAIC_CODE",
+        "start": 34,
+        "end": 39
+      },
+      {
+        "text": "a rule filing",
+        "label": "FILING_TYPE",
+        "start": 51,
+        "end": 64
+      }
+    ]
+  },
+  {
+    "id": "ENT00928",
+    "top_level_keys": [
+      "city",
+      "company_name",
+      "effective_date",
+      "entities",
+      "filing_status",
+      "filing_type",
+      "id",
+      "jurisdiction",
+      "line_of_business",
+      "naic_code",
+      "serff_tracking_number",
+      "submission_date",
+      "text",
+      "toi"
+    ],
+    "entities_sample": [
+      {
+        "text": "Silverleaf Property & Casualty",
+        "label": "COMPANY_NAME",
+        "start": 0,
+        "end": 30
+      },
+      {
+        "text": "31098",
+        "label": "NAIC_CODE",
+        "start": 37,
+        "end": 42
+      },
+      {
+        "text": "a form filing",
+        "label": "FILING_TYPE",
+        "start": 54,
+        "end": 67
+      }
+    ]
+  },
+  {
+    "id": "ENT00929",
+    "top_level_keys": [
+      "city",
+      "company_name",
+      "effective_date",
+      "entities",
+      "filing_status",
+      "filing_type",
+      "id",
+      "jurisdiction",
+      "line_of_business",
+      "naic_code",
+      "serff_tracking_number",
+      "submission_date",
+      "text",
+      "toi"
+    ],
+    "entities_sample": [
+      {
+        "text": "Oakridge Surety Assurance Co.",
+        "label": "COMPANY_NAME",
+        "start": 0,
+        "end": 29
+      },
+      {
+        "text": "14772",
+        "label": "NAIC_CODE",
+        "start": 36,
+        "end": 41
+      },
+      {
+        "text": "a rate/rule filing",
+        "label": "FILING_TYPE",
+        "start": 53,
+        "end": 71
+      }
+    ]
+  },
+  {
+    "id": "ENT00930",
+    "top_level_keys": [
+      "city",
+      "company_name",
+      "effective_date",
+      "entities",
+      "filing_status",
+      "filing_type",
+      "id",
+      "jurisdiction",
+      "line_of_business",
+      "naic_code",
+      "serff_tracking_number",
+      "submission_date",
+      "text",
+      "toi"
+    ],
+    "entities_sample": [
+      {
+        "text": "Pinecrest General Insurance Co.",
+        "label": "COMPANY_NAME",
+        "start": 0,
+        "end": 31
+      },
+      {
+        "text": "22645",
+        "label": "NAIC_CODE",
+        "start": 38,
+        "end": 43
+      },
+      {
+        "text": "a rate filing",
+        "label": "FILING_TYPE",
+        "start": 55,
+        "end": 68
+      }
+    ]
+  }
+]

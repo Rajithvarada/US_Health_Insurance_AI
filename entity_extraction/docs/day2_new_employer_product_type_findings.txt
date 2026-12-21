@@ -1,0 +1,79 @@
+DAY 2 - NEW SCHEMA EMPLOYER PRODUCT TYPE REVIEW
+
+Records inspected:
+ENT02279, ENT02287, ENT02667, ENT02749, ENT02763, ENT02779, ENT02788, ENT02799, ENT02806, ENT02810.
+
+OBSERVATIONS
+
+1. ENT02279:
+   Source explicitly describes a commercial health filing.
+   Product type Commercial.
+   Explicit source support.
+
+2. ENT02287:
+   Small employer dental coverage.
+   Product type empty.
+   Classification requires review.
+
+3. ENT02667:
+   Employer Group Dental PPO Plans.
+   Product type Commercial.
+   TOI H10G and Sub-TOI H10G.002.
+   Explicit Commercial wording not present in source.
+   Mapping requires guideline approval.
+
+4. ENT02749:
+   Source explicitly labels the product Commercial.
+   Product type Commercial.
+   Explicit source support.
+
+5. ENT02763:
+   Source explicitly labels the product Commercial.
+   Product type Commercial.
+   Explicit source support.
+
+6. ENT02779:
+   Source explicitly labels the product Commercial.
+   Product type Commercial.
+   Explicit source support.
+
+7. ENT02788:
+   Source explicitly labels the product Commercial.
+   Product type Commercial.
+   Explicit source support.
+
+8. ENT02799:
+   Source explicitly labels the product Commercial.
+   Product type Commercial.
+   Explicit source support.
+
+9. ENT02806:
+   Employer Group HMO Signature.
+   Product type Commercial.
+   TOI H15G and Sub-TOI H15G.004.
+   Explicit Commercial wording not present in source.
+   Mapping requires guideline approval.
+
+10. ENT02810:
+    Employer Group PPO Core.
+    Product type Commercial.
+    TOI H18G and Sub-TOI H18G.001.
+    Explicit Commercial wording not present in source.
+    Mapping requires guideline approval.
+
+AUDIT CONCLUSION
+
+- Six records have explicit Commercial wording in the source.
+- Three populated records rely on Employer Group wording and/or TOI codes.
+- One record has an empty product_type.
+- Employer Group terminology and TOI codes must not automatically determine product_type without an approved mapping rule.
+- No automatic corrections or empty-field filling performed.
+- Original raw dataset remains untouched.
+
+DECISIONS PENDING SENIOR APPROVAL
+
+- Whether Employer Group products map to Commercial.
+- Whether employer dental and other employer-sponsored products follow the same mapping.
+- Whether TOI/Sub-TOI codes can support product_type.
+
+Review status: DOCUMENTED - PENDING GUIDELINE APPROVAL

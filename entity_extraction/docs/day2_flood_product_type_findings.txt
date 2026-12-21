@@ -1,0 +1,84 @@
+DAY 2 - OLD SCHEMA FLOOD PRODUCT TYPE REVIEW
+
+Records inspected:
+ENT00335, ENT00753, ENT00765, ENT00777, ENT00789, ENT00801, ENT00813, ENT00831, ENT00869, ENT01147, ENT01186, ENT01392.
+
+OBSERVATIONS
+
+1. ENT00335:
+   Personal Flood Guard.
+   Product type Personal.
+   Explicit source support.
+
+2. ENT00753:
+   Personal Flood.
+   Product type Personal.
+   Explicit source support.
+
+3. ENT00765:
+   Personal Flood.
+   Product type Personal.
+   Explicit source support.
+
+4. ENT00777:
+   Personal Flood.
+   Product type Personal.
+   Explicit source support.
+
+5. ENT00789:
+   Personal Flood.
+   Product type Personal.
+   Explicit source support.
+
+6. ENT00801:
+   Personal Flood.
+   Product type Personal.
+   Explicit source support.
+
+7. ENT00813:
+   Personal Flood.
+   Product type Personal.
+   Explicit source support.
+
+8. ENT00831:
+   Source explicitly classifies the flood endorsement as Personal.
+   Product type Personal.
+   Explicit source support.
+
+9. ENT00869:
+   Source explicitly designates the flood insurance rule as Personal.
+   Product type Personal.
+   Explicit source support.
+
+10. ENT01147:
+    Personal policy under Federal Flood TOI and Private Flood Sub-TOI.
+    Product type Personal.
+    Explicit source support.
+
+11. ENT01186:
+    Product: Delta Flood Excess.
+    Product type: Empty.
+    Source identifies Federal Flood TOI and Private Flood Sub-TOI.
+    Classification requires an approved mapping rule.
+
+12. ENT01392:
+    Product: flood endorsements.
+    Product type: Empty.
+    Source does not explicitly identify Personal or Commercial.
+
+AUDIT CONCLUSION
+
+- Explicit Personal Flood wording supports Personal classification in the reviewed examples.
+- Generic Flood wording alone does not establish product_type.
+- Federal Flood and Private Flood codes require an approved classification rule.
+- Empty values remain unchanged.
+- No automatic corrections performed.
+- Original raw dataset remains untouched.
+
+DECISIONS PENDING SENIOR APPROVAL
+
+- Whether Federal Flood / Private Flood TOI and Sub-TOI can support product_type.
+- Classification rule for generic flood products and endorsements.
+- Whether product wording alone is sufficient evidence.
+
+Review status: DOCUMENTED - PENDING GUIDELINE APPROVAL

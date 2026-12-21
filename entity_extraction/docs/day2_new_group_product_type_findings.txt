@@ -1,0 +1,72 @@
+DAY 2 - NEW SCHEMA GROUP PRODUCT TYPE REVIEW
+
+Records inspected:
+ENT02276, ENT02282, ENT02286, ENT02288, ENT02292, ENT02294, ENT02297, ENT02299, ENT02301, ENT02304.
+
+OBSERVATIONS
+
+1. ENT02276:
+   Small group PPO plan.
+   Product type empty.
+   Group wording alone requires an approved mapping rule.
+
+2. ENT02282:
+   Large group stop-loss coverage.
+   Product type empty.
+   Classification requires review.
+
+3. ENT02286:
+   Group vision plans.
+   Product type empty.
+   Classification requires review.
+
+4. ENT02288:
+   Source explicitly describes a commercial health filing.
+   Product type Commercial.
+   Explicit source support.
+
+5. ENT02292:
+   Group major medical wellness riders.
+   Product type empty.
+   Classification requires review.
+
+6. ENT02294:
+   Group HMO plans.
+   Product type empty.
+   Classification requires review.
+
+7. ENT02297:
+   Small group health underwriting guidelines.
+   Product type empty.
+   Classification requires review.
+
+8. ENT02299:
+   Source explicitly describes a commercial health filing.
+   Product type Commercial.
+   Explicit source support.
+
+9. ENT02301:
+   Group health plans.
+   Product type empty.
+   Classification requires review.
+
+10. ENT02304:
+    Source explicitly describes a commercial health filing.
+    Product type Commercial.
+    Explicit source support.
+
+AUDIT CONCLUSION
+
+- Three populated Commercial classifications have explicit source support.
+- Seven empty classifications require review.
+- Group, Small Group, and Large Group wording alone must not automatically determine product_type without an approved rule.
+- No automatic corrections or empty-field filling performed.
+- Original raw dataset remains untouched.
+
+DECISIONS PENDING SENIOR APPROVAL
+
+- Whether Small Group and Large Group products map to Commercial.
+- Whether Group vision, disability, stop-loss, and health products share the same classification rule.
+- Whether filing descriptions can support product_type.
+
+Review status: DOCUMENTED - PENDING GUIDELINE APPROVAL

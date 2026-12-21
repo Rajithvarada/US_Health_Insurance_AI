@@ -1,0 +1,22 @@
+# Day 2 – Missing EFFECTIVE_DATE Span Findings
+
+## Audit result
+- Records inspected: 13
+- Records without EFFECTIVE_DATE span: 13
+- Records with an explicit effective date in source text: 0
+- Records with a missing source-level date: 13
+
+## Record IDs
+ENT00929, ENT00933, ENT00941, ENT00946, ENT00951, ENT00956, ENT00960, ENT00968, ENT00972, ENT00979, ENT00983, ENT00989, ENT00994.
+
+## Finding
+All 13 source texts contain the phrase `effective` followed by an empty value. No effective date can be extracted from the source text.
+
+## Decision
+- Treat these as source-level missing values, not confirmed annotation errors.
+- Do not invent or infer effective dates.
+- Do not add EFFECTIVE_DATE spans.
+- Preserve the original raw dataset unchanged.
+
+## Status
+Manual inspection completed. No corrections required.

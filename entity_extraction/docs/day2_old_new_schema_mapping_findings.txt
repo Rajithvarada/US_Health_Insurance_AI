@@ -1,0 +1,47 @@
+# Day 2 – OLD vs NEW Schema Mapping Findings
+
+## Inspection scope
+- 8 OLD dictionary records inspected.
+- 8 NEW dictionary records inspected.
+- Source: entity_dataset_combined_raw_5000.jsonl.
+- Inspection was read-only. No raw records modified.
+
+## 1. Company name / Carrier
+OLD `company_name` and NEW `carrier` both contain insurer/company names in the inspected examples.
+
+Preliminary conclusion: Candidate equivalent fields. Full validation and senior approval pending.
+
+## 2. TOI
+OLD `toi` contains descriptive values in inspected examples, including:
+- Commercial General Liability
+- Inland Marine
+
+NEW `toi_code` contains code values, including:
+- H16
+- H15
+
+Conclusion: Different representations. Direct mapping is not established. An approved reference table is required.
+
+## 3. Sub-TOI
+OLD `sub_toi` contains descriptive values, including:
+- Premises and Operations
+
+NEW `sub_toi_code` contains code values, including:
+- H16.002
+- H15.001
+
+Conclusion: Different representations. Direct mapping is not established. An approved reference table is required.
+
+## 4. Empty values
+Empty values occur in both schemas. They must not be automatically populated during schema conversion.
+
+## 5. Limitations
+This inspection covers only 8 records per schema. It does not establish dataset-wide equivalence or correctness.
+
+## 6. Pending decisions
+- Approve or reject `company_name` to `carrier` mapping.
+- Provide an authoritative OLD TOI to NEW TOI code mapping.
+- Provide an authoritative OLD Sub-TOI to NEW Sub-TOI code mapping.
+- Approve the canonical schema and conversion rules before transformation.
+
+**No raw dataset changes or automatic field conversions were performed.**

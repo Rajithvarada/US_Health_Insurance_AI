@@ -1,0 +1,58 @@
+# Day 2 – SPAN_LIST Schema Mapping Findings
+
+## 1. Inspection scope
+- Total SPAN_LIST records: 75
+- Total spans: 812
+- Source: entity_dataset_combined_raw_5000.jsonl
+- No raw records modified.
+
+## 2. Span integrity results
+- Valid offset ranges: 812
+- Exact source-text matches: 810
+- Text mismatches: 2
+- Duplicate spans: 0
+- Missing EFFECTIVE_DATE spans: 13
+
+## 3. Confirmed annotation mismatches
+
+| Record ID | Field | Stored value | Source value |
+|---|---|---|---|
+| ENT00985 | EFFECTIVE_DATE | 2026-07-01 | 2026-07-15 |
+| ENT00992 | EFFECTIVE_DATE | 2026-07-01 | 2026-07-15 |
+
+Both proposed corrections are recorded in day2_manual_review_log.csv. Raw annotations remain unchanged.
+
+## 4. Additional SPAN_LIST labels
+The representation includes:
+- COMPANY_NAME
+- NAIC_CODE
+- FILING_TYPE
+- SERFF_ID
+- JURISDICTION
+- CITY
+- TOI
+- LINE_OF_BUSINESS
+- FILING_STATUS
+- SUBMISSION_DATE
+- EFFECTIVE_DATE
+
+NAIC_CODE, CITY, and LINE_OF_BUSINESS do not have direct dedicated fields in the current OLD/NEW 13-field schemas.
+
+SERFF_ID relationship to filing_id and state_tracking_number requires an approved definition.
+
+TOI and LINE_OF_BUSINESS must not be assumed equivalent.
+
+## 5. Pending decisions
+1. Approve whether SPAN_LIST records should be converted to a dictionary representation.
+2. Define NAIC_CODE handling.
+3. Define CITY handling.
+4. Define LINE_OF_BUSINESS handling.
+5. Approve SERFF_ID mapping.
+6. Define how missing EFFECTIVE_DATE spans are represented.
+7. Approve corrections to the two confirmed text mismatches.
+
+## 6. Conclusion
+SPAN_LIST is a separate annotation representation. It requires an approved conversion specification before being combined with either dictionary schema.
+
+**Status: Integrity audit completed; mapping decisions pending.**
+**Raw dataset remains unchanged.**

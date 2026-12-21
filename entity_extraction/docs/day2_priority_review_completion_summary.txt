@@ -1,0 +1,50 @@
+# Day 2 – Product Type Priority Review Completion Summary
+
+## Overall coverage
+- Total priority candidates: 443
+- Manually reviewed: 443
+- Review completion: 100%
+
+## OLD schema
+- Auto: 127/127
+- Employer: 2/2
+- Group: 9/9
+- Homeowners: 20/20
+- Medicaid: 5/5
+- Umbrella: 43/43
+- Total: 206/206
+
+## NEW schema
+- Employer: 72/72
+- Group: 28/28
+- Medicaid, including Medicaid;Group: 137/137
+- Total: 237/237
+
+## Automated screening flags
+- MIXED_PRODUCT_TYPE_VALUES: 246
+- EMPTY_PRODUCT_TYPE: 197
+
+These flags are candidate-screening indicators, not confirmed annotation errors.
+
+## Review conclusions
+1. Product names and keywords alone do not always establish Personal or Commercial classification.
+2. Group, Employer, Medicaid, Homeowners, Auto, Umbrella and Workers Compensation require carefully defined mapping rules.
+3. Explicit source classifications provide stronger evidence than product-name assumptions.
+4. TOI and Sub-TOI codes require an approved reference mapping before they are used for automatic classification.
+5. Non-filing and operational descriptions must be distinguished from regulatory filing records.
+6. Ambiguous and empty annotations must be preserved until approved rules are available.
+
+## Data integrity
+- No raw dataset records modified.
+- No automatic product_type corrections applied.
+- Review findings stored in separate documentation files.
+
+## Pending senior decisions
+- Approved Personal/Commercial classification rules.
+- Product-family and TOI/Sub-TOI mapping.
+- Handling of ambiguous and empty values.
+- Approval of proposed corrections.
+
+## Status
+All 443 priority candidates manually reviewed.
+Senior approval remains pending.

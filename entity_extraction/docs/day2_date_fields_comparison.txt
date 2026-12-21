@@ -1,0 +1,37 @@
+# Day 2 – Date Fields Comparison
+
+## Inspection scope
+- 5 OLD dictionary records.
+- 5 NEW dictionary records.
+- Source text compared against submission_date, requested_effective_date, and disposition_date.
+- Read-only inspection; no raw records modified.
+
+## 1. Submission Date
+Both schemas use `submission_date`.
+
+Inspected populated values were supported by the corresponding source text.
+
+## 2. Requested Effective Date
+Both schemas use `requested_effective_date`.
+
+Inspected populated values were supported by source wording such as requested effective date, proposed effective date, and effective date.
+
+## 3. Disposition Date
+Both schemas use `disposition_date`.
+
+Inspected examples included approval, rejection, disapproval, and withdrawal dates. The dates matched the corresponding source text.
+
+## 4. Date Format
+All inspected populated values used YYYY-MM-DD.
+
+The existing schema inventory also reported zero date-format issues. This does not independently establish source-text correctness across all records.
+
+## 5. Empty Values
+Where the inspected source did not provide a date, the corresponding annotation was empty.
+
+## 6. Conclusion
+The three date fields appear structurally consistent across OLD and NEW schemas in the inspected samples.
+
+Dataset-wide source validation and senior approval remain pending.
+
+**No raw records were modified.**

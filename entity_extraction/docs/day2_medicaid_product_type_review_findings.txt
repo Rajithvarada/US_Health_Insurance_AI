@@ -1,0 +1,31 @@
+# Day 2 – Medicaid Product Type Manual Review Findings
+
+## Review scope
+- Priority Medicaid-related candidates reviewed: 142
+- Review method: source-text and existing annotation comparison
+- Schemas encountered: OLD and NEW
+- Raw dataset modified: No
+
+## Main findings
+
+1. Medicaid and Medicaid Managed Care product descriptions do not independently establish whether `product_type` should be Personal or Commercial.
+2. Several records have empty `product_type`; these are unresolved classification cases, not automatically confirmed annotation errors.
+3. Some records already contain Personal or Commercial values, but the source text does not consistently provide explicit support for those classifications.
+4. TOI/Sub-TOI families observed include H02M, H05, H11G, H11M, H12G, H12M, H13G, H15G, H15I, H16G, H16P, HOrg02 and H21.
+5. These codes require an approved reference mapping before they can be used to determine product type.
+6. Filing type and filing status are not evidence for Personal/Commercial classification.
+7. Special ambiguity examples include ENT04398, where Medicare Advantage enrollees are mentioned in a Medicaid Managed Care product description, and ENT04956, where the company name and Medicaid product description appear inconsistent.
+
+## Review decision
+
+- Do not automatically fill empty product_type values.
+- Do not automatically change existing Personal or Commercial values.
+- Keep ambiguous cases flagged for senior review.
+- Request senior approval for product-type classification rules and TOI/Sub-TOI mapping.
+- Preserve original source text and annotations.
+
+## Final status
+
+Medicaid-related priority review completed: 142/142 candidates.
+
+No raw dataset corrections or schema conversions were performed. Senior decisions remain pending.

@@ -1,0 +1,53 @@
+
+DAY 3 - PRODUCT TYPE BATCH DISTRIBUTION AUDIT
+
+Source: entity_dataset_combined_raw_5000.jsonl
+
+TOTAL DICTIONARY RECORDS: 4,925
+
+OLD SCHEMA:
+Personal: 630
+Commercial: 761
+Empty: 759
+Total: 2,150
+
+NEW SCHEMA:
+Personal: 721
+Commercial: 1,174
+Empty: 880
+Total: 2,775
+
+COMBINED:
+Personal: 1,351
+Commercial: 1,935
+Empty: 1,639
+Total: 4,925
+
+KEY OBSERVATIONS:
+
+1. OLD B011 and B012 have zero empty product_type values.
+2. OLD B020 has only two empty values.
+3. NEW B036 has only three empty values.
+4. NEW B031 has 57 empty values.
+5. NEW B056 has 39 empty values.
+6. NEW B060 has 40 empty values.
+7. Product-type distributions vary across batches.
+
+## INTERPRETATION
+
+- Product-type distribution varies across canonical batches.
+- OLD and NEW schema distributions must be considered separately during split design.
+- Personal, Commercial, and Empty categories should be monitored independently within each schema group.
+- Batch-level concentration must be considered when selecting evaluation records.
+- Do not force identical category proportions where the source distribution does not support them.
+- Empty product_type values are not automatically annotation errors and must not be inferred from batch patterns.
+- Preserve the original product_type annotation and source ID traceability.
+- The 75 SPAN_LIST records remain outside this dictionary-field audit and must be handled separately.
+- The 4,925 dictionary records and 75 SPAN_LIST records together account for the full 5,000-record dataset.
+
+These findings support stratified, schema-aware and batch-conscious evaluation-set selection. They do not establish final split assignments or ratios.
+No raw records modified.
+No schema changes made.
+No dataset split created.
+
+STATUS: BATCH-WISE PRODUCT TYPE AUDIT COMPLETED.

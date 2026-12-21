@@ -1,0 +1,63 @@
+DAY 2 - OLD SCHEMA UMBRELLA PRODUCT TYPE REVIEW
+
+Records inspected:
+ENT00069, ENT00118, ENT00150, ENT00182, ENT00204, ENT00269, ENT00290, ENT00300, ENT00355, ENT00379.
+
+OBSERVATIONS
+
+1. ENT00069:
+   Product: GreenMountain Umbrella
+   Product type: Empty
+   Source does not explicitly identify Personal or Commercial.
+
+2. ENT00118:
+   Product: IslandSafe Umbrella
+   Product type: Empty
+   Source does not explicitly identify Personal or Commercial.
+
+3. ENT00150:
+   Personal umbrella endorsement -> Personal.
+   Explicitly supported.
+
+4. ENT00182:
+   Personal umbrella coverage -> Personal.
+   Explicitly supported.
+
+5. ENT00204:
+   Personal umbrella policies -> Personal.
+   Explicitly supported.
+
+6. ENT00269:
+   Personal umbrella policy and Personal Umbrella TOI.
+   Personal classification supported.
+
+7. ENT00290:
+   Personal umbrella endorsement and Personal Umbrella TOI.
+   Personal classification supported.
+
+8. ENT00300:
+   Personal Umbrella offering.
+   Personal classification supported.
+
+9. ENT00355:
+   Personal Umbrella Classic.
+   Personal classification supported.
+
+10. ENT00379:
+    Product name includes Umbrella Personal.
+    Sub-TOI explicitly identifies Personal Umbrella.
+    Personal classification supported.
+
+AUDIT CONCLUSION
+
+- Generic Umbrella wording alone does not establish product_type.
+- Explicit Personal Umbrella wording provides supporting evidence.
+- Two empty product_type values remain unresolved in this sample.
+- No automatic changes or empty-field filling performed.
+- Original raw dataset remains untouched.
+
+DECISION PENDING SENIOR APPROVAL
+
+Confirm whether explicit Personal Umbrella product wording or TOI/Sub-TOI evidence is sufficient for product_type annotation.
+
+Review status: DOCUMENTED - PENDING GUIDELINE APPROVAL

@@ -1,0 +1,69 @@
+DAY 2 - OLD SCHEMA AUTO PRODUCT TYPE REVIEW
+
+Records inspected:
+ENT00026, ENT00053, ENT00099, ENT00133, ENT00146, ENT00156, ENT00175, ENT00189, ENT00194, ENT00199.
+
+OBSERVATIONS
+
+1. ENT00026:
+   Product: SafeRoute Auto
+   Product type: Empty
+   Source mentions SilverOak Personal Lines.
+   Classification requires an approved mapping rule.
+
+2. ENT00053:
+   Product: BlueGrass Auto
+   Product type: Empty
+   Source mentions CrestLine Personal Insurance.
+   Classification requires an approved mapping rule.
+
+3. ENT00099:
+   Product: Cumberland Premier Auto
+   Product type: Empty
+   No explicit Personal or Commercial category found.
+
+4. ENT00133:
+   Product: GulfGuard Commercial Auto
+   Product type: Empty
+   Product name explicitly contains Commercial Auto.
+   Candidate for source-supported classification review.
+
+5. ENT00146:
+   Commercial auto program -> Commercial.
+   Explicitly supported.
+
+6. ENT00156:
+   Personal auto liability -> Personal.
+   Explicitly supported.
+
+7. ENT00175:
+   Personal auto -> Personal.
+   Explicitly supported.
+
+8. ENT00189:
+   Commercial auto physical damage -> Commercial.
+   Explicitly supported.
+
+9. ENT00194:
+   Personal auto -> Personal.
+   Explicitly supported.
+
+10. ENT00199:
+    Commercial auto liability -> Commercial.
+    Explicitly supported.
+
+AUDIT CONCLUSION
+
+- Several populated classifications are explicitly supported by product wording.
+- Empty product_type values require individual review.
+- Carrier names or carrier business descriptions must not automatically determine product_type.
+- No automatic corrections or filling of empty values performed.
+- Original raw dataset remains untouched.
+
+DECISIONS PENDING
+
+- Whether explicit product-name wording is sufficient evidence for product_type.
+- Whether carrier business descriptions can be used as supporting evidence.
+- Whether empty product_type values should remain empty when evidence is insufficient.
+
+Review status: DOCUMENTED - PENDING GUIDELINE APPROVAL

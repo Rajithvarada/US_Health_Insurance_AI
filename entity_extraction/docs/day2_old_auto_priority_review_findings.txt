@@ -1,0 +1,39 @@
+# Day 2 – OLD Auto Product Type Priority Review
+
+## Review coverage
+- Total candidates reviewed: 127/127
+- Personal: 80
+- Commercial: 42
+- Empty: 5
+
+## Empty product_type records requiring review
+
+| Record ID | Product | Finding |
+|---|---|---|
+| ENT00285 | PacificDrive Auto | Private Passenger Auto wording |
+| ENT00493 | AutoCare Extended Service Plan | Vehicle Service Contract / Warranty; separate from ordinary auto insurance |
+| ENT00550 | Beehive Personal Auto | Explicit Personal Auto wording |
+| ENT00576 | PrairieGuard Commercial Auto | Explicit Commercial Auto wording |
+| ENT01095 | Puget Sound Commercial Auto | Explicit Commercial Auto wording |
+
+## TOI inconsistencies flagged
+- ENT00687
+- ENT00738
+- ENT01352
+- ENT01367
+- ENT01378
+
+The source descriptions indicate Commercial Auto, but their TOI codes require independent reference validation.
+
+## Decision
+- No automatic product_type changes.
+- Do not infer classification from product names or TOI codes without approved rules.
+- Obtain senior approval for Private Passenger Auto, Commercial Auto, and Vehicle Service Contract mapping rules.
+- Preserve original annotations until approval.
+
+## Raw dataset
+No raw records modified.
+
+## Status
+OLD Auto priority review completed: 127/127.
+Senior approval pending.

@@ -1,0 +1,75 @@
+DAY 2 - OLD SCHEMA HOMEOWNERS PRODUCT TYPE REVIEW
+
+Records inspected:
+ENT00021, ENT00049, ENT00060, ENT00076, ENT00103, ENT00124, ENT00136, ENT00144, ENT00151, ENT00186.
+
+OBSERVATIONS
+
+1. ENT00021:
+   Generic Homeowners product.
+   Product type empty.
+   No explicit Personal or Commercial evidence.
+
+2. ENT00049:
+   Generic Homeowners product.
+   Product type empty.
+   No explicit Personal or Commercial evidence.
+
+3. ENT00060:
+   Generic Homeowners product.
+   Product type empty.
+   No explicit Personal or Commercial evidence.
+
+4. ENT00076:
+   Generic Homeowners product.
+   Product type empty.
+   Carrier description mentions Personal Lines.
+   Carrier description alone requires an approved mapping rule.
+
+5. ENT00103:
+   Generic Homeowners product.
+   Product type empty.
+   Carrier description mentions Personal Insurance.
+   Carrier description alone requires an approved mapping rule.
+
+6. ENT00124:
+   Generic Homeowners product.
+   Product type empty.
+   No explicit Personal or Commercial evidence.
+
+7. ENT00136:
+   Generic Homeowners product.
+   Product type empty.
+   No explicit Personal or Commercial evidence.
+
+8. ENT00144:
+   Generic Homeowners product.
+   Product type empty.
+   No explicit Personal or Commercial evidence.
+
+9. ENT00151:
+   Personal homeowners.
+   Product type Personal.
+   Explicit source support.
+
+10. ENT00186:
+    Personal homeowners.
+    Product type Personal.
+    Explicit source support.
+
+AUDIT CONCLUSION
+
+- Explicit Personal homeowners wording supports Personal classification.
+- Generic Homeowners wording alone does not establish product_type.
+- Carrier descriptions such as Personal Lines or Personal Insurance must not automatically determine product_type without an approved rule.
+- Empty values remain unchanged.
+- No automatic corrections performed.
+- Original raw dataset remains untouched.
+
+DECISIONS PENDING SENIOR APPROVAL
+
+- Whether generic Homeowners products can be classified from other source evidence.
+- Whether carrier descriptions can support product_type.
+- Whether explicit product wording is sufficient evidence.
+
+Review status: DOCUMENTED - PENDING GUIDELINE APPROVAL

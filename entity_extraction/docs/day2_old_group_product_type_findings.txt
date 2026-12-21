@@ -1,0 +1,90 @@
+DAY 2 - OLD SCHEMA GROUP PRODUCT TYPE REVIEW
+
+Records inspected:
+ENT00434, ENT00454, ENT00461, ENT00515, ENT00533, ENT00580, ENT00594, ENT01004, ENT01150, ENT01313.
+
+OBSERVATIONS
+
+1. ENT00434:
+   Product: LoneStarGroup Term
+   Product type: Commercial
+   Source mentions Group Accident and Health / Group Life TOI.
+   Explicit Commercial wording absent.
+   Mapping requires review.
+
+2. ENT00454:
+   Product: PeakCare Small Group PPO
+   Product type: Commercial
+   Source explicitly states Commercial classification.
+   Explicit source support.
+
+3. ENT00461:
+   Product: BrightSmile Group Dental
+   Product type: Commercial
+   Source explicitly says insurer classified it as Commercial.
+   Explicit source support.
+
+4. ENT00515:
+   Product: ClearView Group Vision
+   Product type: Commercial
+   Source mentions Group Vision TOI.
+   Explicit Commercial wording absent.
+   Mapping requires review.
+
+5. ENT00533:
+   Product: CareFirst Small Group PPO
+   Product type: Commercial
+   Source mentions Small Group TOI.
+   Explicit Commercial wording absent.
+   Mapping requires review.
+
+6. ENT00580:
+   Product: CapitolMetro Group Long-Term Care
+   Product type: Commercial
+   Source mentions Group Long-Term Care TOI.
+   Explicit Commercial wording absent.
+   Mapping requires review.
+
+7. ENT00594:
+   Product: SoundCare Group Medical
+   Product type: Commercial
+   Source mentions Group Health TOI.
+   Explicit Commercial wording absent.
+   Mapping requires review.
+
+8. ENT01004:
+   Product: Small Group Bronze HDHP
+   Product type: empty
+   Source does not explicitly state Commercial or Personal.
+   Classification requires review.
+
+9. ENT01150:
+   Product: Saguaro Small Group PPO
+   Product type: Commercial
+   Source mentions Small Group TOI.
+   Explicit Commercial wording absent.
+   Mapping requires review.
+
+10. ENT01313:
+    Product: small group health insurance
+    Product type: Commercial
+    Source mentions Group Health - Small Group TOI.
+    Explicit Commercial wording absent.
+    Mapping requires review.
+
+AUDIT CONCLUSION
+
+- 2 populated classifications have explicit Commercial support.
+- 7 populated classifications lack explicit Commercial wording and require an approved mapping rule.
+- 1 record has an empty product_type.
+- Group terminology and TOI descriptions must not automatically determine Commercial without senior approval.
+- No raw dataset changes were made.
+
+DECISIONS PENDING SENIOR APPROVAL
+
+- Whether group, small group and large group products map to Commercial.
+- Whether group vision, dental, life and long-term care follow the same rule.
+- Whether TOI/Sub-TOI descriptions can determine product_type.
+- How to classify Small Group Bronze HDHP when the source does not state a type.
+
+Review status: DOCUMENTED - PENDING GUIDELINE APPROVAL

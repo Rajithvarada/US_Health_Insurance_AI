@@ -1,0 +1,37 @@
+DAY 2 - FILING STATUS AUDIT FINDINGS
+
+Source: entity_dataset_combined_raw_5000.jsonl
+
+OLD SCHEMA
+- Total records: 2150
+- Distinct populated statuses: 4
+- Empty statuses: 716
+- Values: Approved, Pending, Rejected, Withdrawn
+
+NEW SCHEMA
+- Total records: 2775
+- Distinct populated statuses: 40
+- Empty statuses: 178
+- Shared categories: Approved, Pending, Rejected, Withdrawn
+- Additional distinct statuses: 36
+
+IMPORTANT OBSERVATIONS
+1. Disapproved and Rejected are separate source values.
+2. Filed, Submitted, Accepted for Filing and Acknowledged must not automatically be merged.
+3. Under Review, Pending Review and Assigned to Analyst represent distinct source wording.
+4. Objection-related statuses require separate review.
+5. Approved with Conditions and Approved with Modifications must retain their distinctions.
+6. Withdrawn by Filer requires review against Withdrawn.
+
+DECISIONS PENDING SENIOR APPROVAL
+- NEW-schema canonical status taxonomy.
+- Disapproved versus Rejected.
+- Intake and review status grouping.
+- Objection and department-action status handling.
+- Withdrawal status handling.
+- Whether any statuses should remain unchanged.
+
+AUDIT RESULT
+No invalid status values were detected by the inventory script.
+No source records were modified.
+No status normalization was performed.

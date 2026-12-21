@@ -1,0 +1,3 @@
+record_id,field,original_annotation,source_value,proposed_correction,issue_type,offsets,review_status,reason
+ENT00985,EFFECTIVE_DATE,2026-07-01,2026-07-15,2026-07-15,SPAN_TEXT_MISMATCH,216-226,CONFIRMED_PROPOSED,Source explicitly states effective 2026-07-15; offsets already extract correct value
+ENT00992,EFFECTIVE_DATE,2026-07-01,2026-07-15,2026-07-15,SPAN_TEXT_MISMATCH,217-227,CONFIRMED_PROPOSED,Source explicitly states effective 2026-07-15; offsets already extract correct value

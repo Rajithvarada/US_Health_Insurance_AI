@@ -1,0 +1,44 @@
+
+DAY 3 - BATCH-WISE FILING TYPE DISTRIBUTION AUDIT
+
+Source: entity_dataset_combined_raw_5000.jsonl
+
+Distinct schema + filing-type combinations: 95
+Combinations appearing in 1-3 batches: 66
+Combinations appearing in more than 3 batches: 29
+
+OBSERVATIONS
+
+1. NEW B036 contains many specialized filing types with low counts.
+2. NEW B048 and B049 share several filing-type categories.
+3. NEW B043-B045 contain concentrated Binder and Informational categories.
+4. OLD B018-B019 contain several uncommon filing-type variants.
+5. Other rare OLD categories are concentrated in individual batches.
+## INTERPRETATION
+
+- Filing-type distribution is not uniform across canonical batches.
+- Batch concentration may reflect synthetic generation patterns, shared templates, or annotation practices.
+- Batch concentration alone does not prove duplicate records or data leakage.
+- The 95 schema + filing-type combinations must retain their schema identity and original filing-type values.
+- Rare categories should be preserved wherever feasible.
+- Similar-looking filing-type values must not be automatically merged without documented source-evidence rules.
+- OLD and NEW schemas remain separately identifiable and follow their respective annotation rules.
+- Batch membership is a useful grouping signal, but it is not a verified source-group mapping.
+
+## SPLIT DESIGN CONSIDERATIONS
+
+- Preserve rare filing categories wherever feasible.
+- Consider schema + filing-type combinations when selecting evaluation records.
+- Review batch/template similarity before assigning records to splits.
+- Account for the 48 manually inspected template-similarity candidate pairs, including the four cross-batch pairs.
+- Avoid placing identified related candidate records across training and evaluation without reviewing their relationship.
+- Do not treat similar narrative templates as confirmed duplicate filings.
+- Do not rely on batch membership alone to guarantee leakage prevention.
+- Keep OLD, NEW, and SPAN_LIST groups identifiable.
+- Preserve source IDs and original annotations.
+- Keep ground-truth/evaluation records out of training.
+- Verify the final assignments for record overlap and potential template leakage.
+
+No final split assignments or ratios have been established. These are internal dataset-design decisions, not blanket senior-approval blockers.
+No raw records modified.
+Status: BATCH-WISE FILING TYPE AUDIT COMPLETED.

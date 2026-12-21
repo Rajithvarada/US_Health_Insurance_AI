@@ -1,0 +1,29 @@
+# Day 2 – OLD Employer Product Type Priority Review
+
+## Review coverage
+- Total candidates reviewed: 2/2
+- Empty product_type: 2
+
+## Findings
+
+1. ENT00530 – Ironclad Employer Comp
+   - Workers Compensation filing.
+   - TOI 16.0 and Sub-TOI 16.0004 Standard WC.
+   - Employer wording does not establish Personal or Commercial classification.
+
+2. ENT01816 – Catskill Employer EPO
+   - Employer EPO health-plan filing.
+   - Source does not explicitly establish Personal or Commercial classification.
+   - Employer wording alone is insufficient.
+
+## Decision
+- Do not automatically classify either record.
+- Workers Compensation and Employer EPO require separate approved mapping guidance.
+- Preserve empty values pending senior approval.
+
+## Raw dataset
+No raw records modified.
+
+## Status
+OLD Employer priority review completed: 2/2.
+Senior approval pending.

@@ -1,0 +1,78 @@
+
+DAY 3 - ENTITY COVERAGE AUDIT FINDINGS
+
+Project: US Health Insurance Entity Extraction
+Source: entity_dataset_combined_raw_5000.jsonl
+
+1. SCHEMA DISTRIBUTION
+
+Total records: 5,000
+OLD schema: 2,150
+NEW schema: 2,775
+SPAN_LIST: 75
+Invalid records: 0
+Total batches: 67
+
+2. OLD SCHEMA FIELD COVERAGE
+
+Field                         Populated    Empty
+jurisdiction                     1905       245
+product                          1706       444
+product_type                     1391       759
+company_name                     1926       224
+filing_id                        1586       564
+filing_type                      1579       571
+filing_status                    1434       716
+toi                              1162       988
+sub_toi                           885      1265
+submission_date                  1429       721
+requested_effective_date         1033      1117
+disposition_date                  960      1190
+state_tracking_number             818      1332
+
+3. NEW SCHEMA FIELD COVERAGE
+
+Field                         Populated    Empty
+carrier                          2689        86
+jurisdiction                     2721        54
+product                          2599       176
+product_type                     1895       880
+filing_id                        2541       234
+state_tracking_number            1974       801
+filing_type                      2491       284
+filing_status                    2597       178
+submission_date                  2473       302
+requested_effective_date         2312       463
+disposition_date                 1293      1482
+toi_code                         2192       583
+sub_toi_code                     1834       941
+
+4. VALIDATION
+
+- All 67 canonical batch files processed.
+- All 5,000 records classified.
+- OLD, NEW and SPAN_LIST representations distinguished.
+- Invalid records: 0.
+- Audit errors: 0.
+- Source JSONL files were not modified.
+
+## 5. IMPORTANT INTERPRETATION
+
+- Empty entity values indicate missing values in the annotations.
+- They are not automatically annotation errors because the source text may not explicitly provide those entities.
+- OLD and NEW schema groups must remain separately identifiable and follow their respective annotation rules.
+- Do not automatically map or merge fields across schemas.
+- SPAN_LIST remains a separate quarantine group until an internally validated conversion specification is established.
+- Entity coverage differences must be considered when designing the evaluation set.
+- Coverage statistics alone do not establish annotation correctness or justify automatically filling empty values.
+
+These are internal data-governance requirements, not blanket senior-approval blockers.
+6. NEXT ACTION
+
+Inspect entity coverage by filing category and identify rare
+entity combinations to support a balanced evaluation-set design.
+
+No train/validation/test split has been created.
+No raw records have been modified.
+
+Status: ENTITY COVERAGE AUDIT COMPLETED.
